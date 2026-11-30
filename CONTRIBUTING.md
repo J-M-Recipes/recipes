@@ -25,6 +25,7 @@ Every recipe lives at `recipes/<hardware-slug>/<recipe-slug>/` and contains:
 - **`status: verified` requires** every gate (`schema`, `digest`, `health`, `quality`, `performance`) to carry a `last_pass_utc` and `run_id`, and at least one published metric.
 - **No credentials** anywhere in the tree. API keys are read from files outside the repo at launch time.
 - **Patches match their sha256.**
+- **Statistics on the card say what they are.** On `card*.yaml` fidelity lines: a mean comes with a median, percentile, max or range; a KL says whether it is truncated or full-vocab; a count of token positions comes with a count of docs or prompts; a ± interval, CI or p-value comes with a count of independent units, at least 20 unless the bound is exact. Rules, waiver and the list of older lines: [docs/reporting-statistics.md](docs/reporting-statistics.md).
 
 ## Rules humans enforce (PR review)
 
@@ -33,6 +34,7 @@ Every recipe lives at `recipes/<hardware-slug>/<recipe-slug>/` and contains:
 - Quality gates are **per recipe and stated**. One recipe may accept FP8 KV cache; another may forbid it. Neither is "the" bar — the bar is whatever the recipe declares and measures.
 - `Known limits` is not optional in spirit: if you didn't find any, you didn't look.
 - Rollback must be a script, not a sentence.
+- The statistics rules a pattern cannot decide: the named test is the test that was run, the worst case is beside the centre, every filter has its unfiltered number beside it, and the arithmetic adds up ([docs/reporting-statistics.md](docs/reporting-statistics.md)).
 
 ## Status meanings
 
