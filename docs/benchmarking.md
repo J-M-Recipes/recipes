@@ -21,6 +21,8 @@ recipe headlines and promotion. The standard bench gives comparable, repeatable 
 | T2 quality | engine / kernel / quant / speculation change | `--test-profile needle-checksum`; `--test-profile gsm8k --profile-runs 200 --compare-baseline <last promoted gsm8k json>`; optional `--tool-eval` subset | ~10–60 min |
 | T3 promotion | before a new default route, or after a hardware/fabric change | full matrix, full GSM8K + MMLU-Pro, full `--tool-eval`; multi-node adds `--p2pmark-only` | hours |
 
+How to print any of these numbers on a card (sample size, median and tail, filters): [reporting-statistics.md](reporting-statistics.md).
+
 **Promotion bar:** a paired McNemar p < 0.05 accuracy *loss* on T2 fails. Needle-checksum must stay EXACT N/N. T1 must stay within the run-to-run band of the last promoted run on the same workload.
 
 ## Labelling rules (the checker does not enforce these; reviewers do)

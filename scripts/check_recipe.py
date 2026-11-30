@@ -14,6 +14,7 @@ Rules beyond the JSON schema (each is a test in tests/test_check_recipe.py):
   * verified => every gate has last_pass_utc + run_id, and >=1 metric
   * patches[].sha256 matches the file on disk
   * no credential-looking strings anywhere in the recipe tree
+  * card*.yaml fidelity lines follow docs/reporting-statistics.md (scripts/card_stats.py, tests/test_card_stats.py)
 """
 from __future__ import annotations
 
@@ -25,6 +26,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from card_stats import check_cards
 
 try:
     import jsonschema
@@ -162,6 +165,9 @@ def check_recipe(path: Path, root: Path | None = None) -> list[str]:
             if pat.search(txt):
                 errs.append(pre + f"possible credential in {f.relative_to(rdir)} (pattern {pat.pattern[:30]}…)")
                 break
+
+    # 9. statistics on the card (docs/reporting-statistics.md)
+    errs.extend(check_cards(rdir, root, pre=pre))
 
     return errs
 

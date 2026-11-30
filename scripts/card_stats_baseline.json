@@ -1,0 +1,96 @@
+{
+  "about": "Card fidelity lines published before the statistics lint existed (docs/reporting-statistics.md). Entries are only ever removed: fix the line when its card is next re-rendered, then delete its entry. check_recipe.py fails on an entry whose line no longer exists. New lines are never added here; use a stats_waiver with a written reason on the card line instead.",
+  "frozen": "2026-11-30",
+  "entries": [
+    {
+      "recipe": "dgx-spark-8x/glm-5.3-fp8-tp8",
+      "rule": "kl-needs-scope",
+      "sha256": "4448d363e337a08a73c5eda3c03efdd98cfc142dbccb97cdfec0dbd6e1f0da36",
+      "line": "Third-party QFS: official GLM-5.3 FP8 KLD 0.0223 vs BF16 (malaiwah/quant-fidelity-suite, stored weights) — not…"
+    },
+    {
+      "recipe": "dgx-spark-8x/glm-5.3-nvfp4-sglang-tp8",
+      "rule": "kl-needs-scope",
+      "sha256": "93062368c169212b7540f511d399b61cc9bec5816ab139071396141ce80c9015",
+      "line": "Third-party QFS stored-weight KLD vs BF16: 0.0511 (official FP8 0.0223) — not our measurement"
+    },
+    {
+      "recipe": "dgx-spark-8x/glm-5.3-nvfp4-tp8",
+      "rule": "kl-needs-scope",
+      "sha256": "e044e81e27d0cb8375f7f5835afcdda8bbba5a064ed9135657976662e84e4986",
+      "line": "Third-party QFS stored-weight KLD vs BF16: 0.0511 (official FP8 0.0223, incoai NVFP4 0.0594) — not our measure…"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark",
+      "rule": "mean-needs-tail",
+      "sha256": "647ad967a2ad15bf12cdaf3672c426aef347b38e913a3c21e1f8ccd36d601329",
+      "line": "Teacher-forced Δlogprob vs no-hook reference (2026-09-20, df42c109 weights, prefill-only, v18-hook lineage): m…"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "mean-needs-tail",
+      "sha256": "0dd01b29eeef0fe1930d68e2f69726ba4c6a05ceeb22f3ea6256127c31b4b23d",
+      "line": "Forward fidelity vs h2-REF (Card QT1 P7, 2026-10-31): 79,505 forced positions — 0.0574 mean |Δlogprob| / 1.664…"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "positions-need-units",
+      "sha256": "0dd01b29eeef0fe1930d68e2f69726ba4c6a05ceeb22f3ea6256127c31b4b23d",
+      "line": "Forward fidelity vs h2-REF (Card QT1 P7, 2026-10-31): 79,505 forced positions — 0.0574 mean |Δlogprob| / 1.664…"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "positions-need-units",
+      "sha256": "d49fefd495ce26b0c2866fd44c3dc82a7247fa0e44e35d632c7560928e00c778",
+      "line": "Temperature > 0 (Card QT1, 2026-10-31): 60,073 positions, 6/6 pre-registered bars — mid-PIT z −0.211, rank χ² …"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "interval-needs-units",
+      "sha256": "d49fefd495ce26b0c2866fd44c3dc82a7247fa0e44e35d632c7560928e00c778",
+      "line": "Temperature > 0 (Card QT1, 2026-10-31): 60,073 positions, 6/6 pre-registered bars — mid-PIT z −0.211, rank χ² …"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "mean-needs-tail",
+      "sha256": "603d3ec85da8ce2148bc011b75e3ea5095d2c2cd52159105a6fe6d1b9a413f59",
+      "line": "Pg61 — forward fidelity vs h2-REF (Card QT1 P7, 2026-10-31): 79,505 forced positions — 0.0574 mean |Δlogprob| …"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "positions-need-units",
+      "sha256": "603d3ec85da8ce2148bc011b75e3ea5095d2c2cd52159105a6fe6d1b9a413f59",
+      "line": "Pg61 — forward fidelity vs h2-REF (Card QT1 P7, 2026-10-31): 79,505 forced positions — 0.0574 mean |Δlogprob| …"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "positions-need-units",
+      "sha256": "1e8932a3481f04b3dae3ffab161e95b6848b6d2bb24a4736091200982848cf73",
+      "line": "Pg61 — temperature > 0 (Card QT1, 2026-10-31): 60,073 positions, 6/6 pre-registered bars, both ±5 % temperatur…"
+    },
+    {
+      "recipe": "dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar",
+      "rule": "mean-needs-tail",
+      "sha256": "809d79a3afc5dd2f5ad546387536b8ef40072728261e58e8976f9d08bd2d7dca",
+      "line": "Pg66 — w8oproj + lowb_aux change numerics by design: Cards F1/F1b log-prob distance to control 0.0119 mean (co…"
+    },
+    {
+      "recipe": "dgx-station-gb300/mimo-v2.6-pro-vllm-uva-hotsplit",
+      "rule": "positions-need-units",
+      "sha256": "efd1e0402861033eceec25c1600953dc9811a059d0dca3009cff5f00c36fca6e",
+      "line": "Teacher-forced vs stock placement on MOPD, 80,384 positions: ppl 1.5062 → 1.5062, top-1 flips 1.18% (RL weight…"
+    },
+    {
+      "recipe": "dgx-station-gb300-spark-8x/kimi-k3-nvfp4-vllm-four-tier-pod",
+      "rule": "mean-needs-tail",
+      "sha256": "0590b31a87788f69d972ff75497ec85ad6ea34aa9e27ff5fe20ab3e43c550f5b",
+      "line": "Layers 1–12 vs stock vLLM on identical inputs (shadow, graphs + proxy + graphed workers): cosine mean 0.99979–…"
+    },
+    {
+      "recipe": "dgx-station-gb300-spark-8x/kimi-k3-nvfp4-vllm-four-tier-pod",
+      "rule": "mean-needs-tail",
+      "sha256": "4489bbeb7f49d847fa622a1b1dfc61e364fdba8d1d52cf3dc28e8e30d9397e41",
+      "line": "Batched prompt path vs stock vLLM on ~15,000 prompt token-layers per layer (shadow): layers 1–11 cosine mean 0…"
+    }
+  ]
+}
