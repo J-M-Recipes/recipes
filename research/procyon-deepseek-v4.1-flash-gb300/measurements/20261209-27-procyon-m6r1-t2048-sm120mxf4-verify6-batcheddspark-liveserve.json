@@ -1,0 +1,14 @@
+{
+ "job": "20261209-27-procyon-m6r1-t2048-sm120mxf4-verify6-batcheddspark-liveserve",
+ "exit_code": 1,
+ "metrics": {
+  "harness_fix": "milo-fix-selftests-in-container.diff: the 4 [7/7] self-tests ran on the HOST (jobs 25/26 too; Milo missed it). Now inside --network none --cap-drop ALL non-root container; all 4 pass there (E2E/LS/PB/G12 rc=0).",
+  "r1": "FAIL: hot_moe_grouped_vs_ref(T=16) rel_l2 3.981e+14 cos 0; hot_moe_stream_f32_vs_fp64(T=16) rel_l2 1.000 cos 0 exact 12.53% (output ~zero); cudaGraphInstantiate(T=1) 'too many resources requested for launch' x4 -> eager fallback -> cuda_graph_vs_eager captured=0 FAIL",
+  "r2_diag": "DS41_MMA_HOT_MIN_T=1 + milo-diag-mma-all-t.diff (hot gates on MMA only): graphs PASS (no instantiate warnings); hot_moe_mma16_vs_fp64 1.962e-05 100%; FAIL chunk_seq_exact: unbatched U(T6) path garbage from L0 (U_vs_D 1.18, cos 0.036) because use_batched==0 still runs the broken FP32 grouped/stream kernels; batched B path fine (B_vs_D 9.4e-04 after L0)",
+  "root_cause_lead": "new FP32 __fmaf_rn grouped/stream hot kernels: 512-thread blocks, no __launch_bounds__ -> likely > 128 regs/thread -> launch fails ('too many resources'), output stays zero. Check with ptxas -v / cudaGetLastError after each launch.",
+  "passed": "watchdog 20-25 ms, layer-0, 28/28 vLLM, engine L1 7.833e-04, MMA-16 exact, 55 Rust tests, engine-ffi build, 4/4 self-tests in container",
+  "speed": "none: 40-layer timing cases not reached"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

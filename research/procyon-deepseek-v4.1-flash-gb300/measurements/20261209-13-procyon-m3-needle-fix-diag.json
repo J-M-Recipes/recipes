@@ -1,0 +1,26 @@
+{
+ "job": "20261209-13-procyon-m3-needle-fix-diag",
+ "exit_code": 1,
+ "metrics": {
+  "as_shipped": "clean, zero Milo edits",
+  "needle_ladder": "3/4 (78, 286, 806 back PASS; 1794 back FAIL)",
+  "indexer_xray_d1800": "needle slots ranked in top-512 at all 8 index layers (best_rank 1-29)",
+  "vllm_ref": "indexer k_store/q_rope/weights PASS; config_layout FAIL is a test bug (compress_ratios has 43 entries incl. 3 MTP layers)",
+  "c1_decode_ms_med_short": 22.35,
+  "c1_breakdown_ms": {
+   "attn": 11.9,
+   "moe": 9.91,
+   "cold_wait": 4.39,
+   "lm_head": 0.48,
+   "engram": 0.01
+  },
+  "decode_ms_med_at_ctx": {
+   "164": 26.94,
+   "1048": 41.13,
+   "2764": 42.61
+  },
+  "prefill_tok_s": "~96-104 (token-at-a-time)"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

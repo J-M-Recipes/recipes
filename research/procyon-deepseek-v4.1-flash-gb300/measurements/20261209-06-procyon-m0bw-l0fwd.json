@@ -1,0 +1,22 @@
+{
+ "job": "20261209-06-procyon-m0bw-l0fwd",
+ "exit_code": 1,
+ "metrics": {
+  "as_shipped": "compile fail: nanosleep_ns undefined in peer4_loopback_cuda.cu (5 call sites)",
+  "milo_fixes": [
+   "restore nanosleep_ns definition from job 05",
+   "OMP/OPENBLAS/MKL_NUM_THREADS=8 (pids-limit)",
+   "CUDA_MODULE_LOADING=LAZY for the PyTorch parity step",
+   "diagnostics: python -u + faulthandler, inner timeout 900"
+  ],
+  "m0_dual_gpu_bench": "13/13 verified; C32_T128 5388.8 -> ~42 us; T256 ~29-31 GB/s",
+  "peer4_proto": "8/8",
+  "m1": "7/7",
+  "m2_m2c": "5/5",
+  "layer0_fwd_real_weights": "ran, finite, 496 ms",
+  "layer0_parity": "FAIL: x_attn exact; first divergence kv_lat_rope rel_l2 0.239; router 16/24",
+  "rust_workspace": "pass"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

@@ -1,0 +1,16 @@
+{
+ "job": "20261209-10-procyon-vllmref-clean-m3stage1",
+ "exit_code": 0,
+ "metrics": {
+  "as_shipped": "1 FAIL: vllm_triton_engram_l1_post on IDENTICAL tensors (rel_l2 0, max_abs 0, fp32 cos 0.9999866 < 0.99999)",
+  "milo_fix": "cmp_tensor/info_tensor compute in float64 (metric only; no compared value changed)",
+  "vllm_ref": "21/21 PASS incl. production fused attention (attn_out exact), L2 cr=2 + L20 cr=1 compressors, YaRN to pos 512K, L1 Engram, final norm, lm_head top1 4/4 top16 64/64",
+  "m3_ops_oracle": "PASS",
+  "m3_ops_real_weights": "PASS (T=4 wall 508.6 ms, lm_head 150.6 ms)",
+  "layer0_parity": "10/10, router 24/24",
+  "dual_moe": "PASS",
+  "gate": "PASS dual_gpu=true"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass"
+}

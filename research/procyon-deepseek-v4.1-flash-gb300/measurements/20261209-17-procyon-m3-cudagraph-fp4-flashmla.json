@@ -1,0 +1,27 @@
+{
+ "job": "20261209-17-procyon-m3-cudagraph-fp4-flashmla",
+ "exit_code": 0,
+ "metrics": {
+  "as_shipped": "round1 compile fail (cuda_fp4.hpp -Werror); round2 cuda_graph FAIL captured=0 (test left active_trace set)",
+  "milo_fixes": [
+   "GCC diagnostic push/ignored -Wunused-parameter around #include <cuda_fp4.h> (2 files)",
+   "Part 3: eng->active_trace = nullptr before graph A/B"
+  ],
+  "cuda_graph_vs_eager": "captured=1, 4/4 tokens, rel_l2 0.0",
+  "strict_needle": "6/6",
+  "c1_short_ms": {
+   "job16": 17.81,
+   "job17": 13.88
+  },
+  "c1_ctx_2_8k_ms": {
+   "job16": 33.9,
+   "job17": "17.96-18.45"
+  },
+  "prefill_tok_s": {
+   "job16": "~174",
+   "job17": "~326-336 (3-8K)"
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass"
+}

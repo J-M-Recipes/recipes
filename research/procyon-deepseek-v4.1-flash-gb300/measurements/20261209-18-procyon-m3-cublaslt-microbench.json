@@ -1,0 +1,16 @@
+{
+ "job": "20261209-18-procyon-m3-cublaslt-microbench",
+ "exit_code": 1,
+ "metrics": {
+  "as_shipped": "ran on the RTX PRO 6000 (nvidia.com/gpu=0 is the RTX here), sm_103a-only binary: custom kernels never launched; segfault rc=139",
+  "milo_rerun": "DS41_GPU_ARGS='--device nvidia.com/gpu=1' (env override the script already supports; no code change)",
+  "rows_pass": 52,
+  "rows_fail": 8,
+  "mxfp8_cublaslt": "Part 1 + Part 2 all PASS vs FP64 on GB300",
+  "bf16": "gate_w, comp_wkv PASS; head_w status=13 (EXECUTION_FAILED) at T=1/8/64",
+  "mixed_fp4_x_fp8": "status=15 NOT_SUPPORTED (diagnostic answered: no)",
+  "grouped_fp4_kernel": "all G report 0.00 us / cos 0: did not run (likely sticky error after head_w)"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

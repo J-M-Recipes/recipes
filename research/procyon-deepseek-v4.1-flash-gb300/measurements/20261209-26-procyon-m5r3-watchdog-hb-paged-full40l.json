@@ -1,0 +1,39 @@
+{
+ "job": "20261209-26-procyon-m5r3-watchdog-hb-paged-full40l",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "FAIL: procyon_engine_dspark_batch_step returned non-zero inside --verify-paged-batch (rc not printed). Watchdog PASS post_rc=-99 abort 20.22 ms. paged_batch_c8_bitexact_mode0 PASS 0.000e+00 both seqs (batching logic correct).",
+  "r2_diag": "rc printed + --verify-paged-batch dropped: BATCH-DSPARK rc=-42 (cudaMemcpyAsync/StreamSynchronize after batched draft kernels: async CUDA fault). Eager C=8 ctx0 step 31.02 ms = 257.9 tok/s agg (0.20x Pg67c 1267). C=32 not reached.",
+  "r3_diag": "+ --bench-batch dropped: GATE PASS. Needles 5/5 (8/8); first token 10/10 vs Pg67c; identical-to-some-pass 4/10",
+  "c1_eager_ms": {
+   "job19": 10.47,
+   "job21_diag": 9.39,
+   "job26": 13.03
+  },
+  "hot_bucket_T1_ms": {
+   "job19": 2.28,
+   "job26": 5.54
+  },
+  "verify6_ms": {
+   "job21_diag": 25.09,
+   "job26": 25.13
+  },
+  "verify6_hot_ms": {
+   "job21_diag": 12.43,
+   "job26": 13.32
+  },
+  "dspark_tok_s": {
+   "paris_greedy": 83.63,
+   "paris_T1": 78.2,
+   "code_greedy": 172.46,
+   "code_T1": 174.3,
+   "thinking": 132.8,
+   "d8000": 117.29,
+   "d16k": 115.68
+  },
+  "prefill_tok_s": "1,660-1,958 on 2.7-16.8K (job 20: 650-682)",
+  "bar_line": "best single stream 174.3 tok/s (T=1.0 code) vs Pg67c per-class code 555.6; prose T=1.0 78.2 vs 406.1; C8 257.9 vs 1,267"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

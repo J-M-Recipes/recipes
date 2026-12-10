@@ -1,0 +1,17 @@
+{
+ "job": "20261209-08-procyon-vllmref-dualmoe",
+ "exit_code": 1,
+ "metrics": {
+  "dual_gpu_split_moe": "PASS vs single-GPU (routed rel_l2 2.8e-4, res_l1 1.7e-4)",
+  "cold_moe_latency_us": {
+   "T4": "see REPORT",
+   "T64": "see REPORT"
+  },
+  "vllm_ref_round1": "crash: vLLM config context missing (Milo fixed in copy)",
+  "vllm_ref_round2": "mHC: 3 PASS (tilelang x_attn exact, x_ffn 3.0e-4, res_l1 3.8e-4), 2 FAIL at ~2.8e-3 (native RMSNorm / post-collapse paths); RoPE/attn check crashed: build_deepseek_v4_rope missing head_dim, rope_head_dim, compress_ratio",
+  "layer0_parity_antigravity_ref": "10/10, router 24/24",
+  "m0": "13/13"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

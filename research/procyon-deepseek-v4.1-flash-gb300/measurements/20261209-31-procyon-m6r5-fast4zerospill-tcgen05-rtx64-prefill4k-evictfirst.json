@@ -1,0 +1,45 @@
+{
+ "job": "20261209-31-procyon-m6r5-fast4zerospill-tcgen05-rtx64-prefill4k-evictfirst",
+ "exit_code": 0,
+ "metrics": {
+  "r1_as_shipped": "BUILD FAIL ptxas: ld .L2::evict_first requires .v8.b32/.v4.b64 (used on v4.u32/v2.u32)",
+  "r2_fix_evictfirst_cache_hint": "BUILD FAIL host g++ test_tc5_prepack.cpp -Werror=comment / unknown-pragmas",
+  "r3_fix_prepack_test_flags": "GATE PASS (gpu_rc=0). Goldens tok0 10/10, identical-to-some-prod 6/10, needles 5/5 required",
+  "c1_eager_ms": 11.27,
+  "c1_hot_T1_ms": 3.27,
+  "verify6_ms": 23.86,
+  "verify6_hot_ms": 11.81,
+  "dspark_tok_s": {
+   "code": 219.21,
+   "code_T1": 209.29,
+   "paris": 94.29,
+   "paris_T1": 111.12,
+   "thinking": 109.75,
+   "d8000": 143.47,
+   "d16k": 131.92
+  },
+  "batch_tok_s": {
+   "C8_ctx0": 327.3,
+   "C8_dspark_ctx0": 286.4,
+   "C32_ctx0": 591.2,
+   "C32_dspark_ctx0": 664.2,
+   "C8_ctx16k": 310.4,
+   "C8_dspark_ctx16k": 395.2,
+   "C32_ctx16k": 576.3,
+   "C32_dspark_ctx16k": 584.2
+  },
+  "prefill_tok_s": {
+   "2.7-16.8K": "4,336-4,649",
+   "cold_114688_T4096": 2952.5,
+   "cold_114k_seconds": 38.84
+  },
+  "l1_p0_us_per_layer": {
+   "T1": "fast4 80.6 / tc5_pure 112.0 / tc5_hyb 86.6",
+   "T6": "fast4 296.1 / tc5_pure 233.9",
+   "T8": "fast4 359.1 / tc5_pure 242.0",
+   "T32": "fast4 1100.6 / tc5_pure 537.7 / tc5_hyb 1118.5 / mma16 977.9"
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass_with_milo_build_fixes"
+}

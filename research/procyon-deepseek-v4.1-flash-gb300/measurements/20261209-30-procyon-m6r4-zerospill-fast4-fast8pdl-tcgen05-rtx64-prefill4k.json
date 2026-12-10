@@ -1,0 +1,20 @@
+{
+ "job": "20261209-30-procyon-m6r4-zerospill-fast4-fast8pdl-tcgen05-rtx64-prefill4k",
+ "exit_code": 134,
+ "metrics": {
+  "r1_as_shipped": "BUILD FAIL: tcgen05 inline PTX compiled for sm_120a (guards are __CUDA_ARCH__ >= 1000, which includes 1200)",
+  "r2_fix_tcgen05_guard": "GPU build OK; host g++ build of test_fast4_zerospill fails -Werror=comment / -Werror=unknown-pragmas",
+  "r3_fix_hosttest_flags": "test_fast4_zerospill aborts std::system_error EAGAIN (thread-per-CTA-thread emulation vs --pids-limit 256); 40L first forward rc=-2; fast8.comp_wkv(T6) returns zeros then sticky fault (cublasLt status 13, graphs/dspark all fail)",
+  "r4_diag_PDL0_DENSE_FAST80_TC5_HOT0": "identical failure",
+  "r5_diag_plus_HOT_FAST40": "identical failure",
+  "fast8_vs_cublasLt_T6_us": {
+   "wqkv": "15.69 vs 8.50",
+   "wq_b": "48.74 vs 9.09",
+   "wo_b": "58.87 vs 13.14",
+   "sh_w13": "27.32 vs 10.74",
+   "sh_w2": "18.35 vs 5.79"
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

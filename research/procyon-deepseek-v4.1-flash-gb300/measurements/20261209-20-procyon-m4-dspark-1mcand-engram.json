@@ -1,0 +1,30 @@
+{
+ "job": "20261209-20-procyon-m4-dspark-1mcand-engram",
+ "exit_code": 0,
+ "metrics": {
+  "as_shipped": "clean, zero Milo edits",
+  "bar_line": "best single stream: DSpark code_lis 153.9 tok/s; eager C1 94.6 tok/s (prose). Bar ~487 (bench C1) / ~624 (per-class). Prose with DSpark 73.0 tok/s (< eager). No-loss axes: C8/C32, 1M, long-prompt prefill on the bench harness still untested.",
+  "dspark": {
+   "verify6_ms": "27.7-31.5 at <=2.7K ctx, 69.8 at 8.3K; eager T=1 step 10.6 / 12.4 ms",
+   "draft_ms": 1.45,
+   "mean_emitted": {
+    "factual_paris_warm": 2.13,
+    "code_lis": 4.68,
+    "d1800_thinking": 3.11
+   },
+   "tok_s": {
+    "factual_paris_warm": 73.0,
+    "code_lis": 153.9,
+    "d1800_thinking": 94.0,
+    "d8000_chat": 42.0
+   },
+   "exact_vs_eager": "46/64 paris, 128/128 code, 9/28 thinking (first diff at pos 4 = production's own exact tie 223/2281; DSpark matches prod pass 2 for all 28)"
+  },
+  "engram_pool": "first-touch spikes gone: engram_cpu p95 <= 1.35 ms; paris cold 19.27 -> 10.58 ms",
+  "prefill_tok_s": "650-682 on 2.7-8.3K (was 246-667)",
+  "pos3_ab": "cuBLASLt flips a 0.04-logit near-tie (14:35.666 vs 16:35.626); cuBLASLt off picks 16 = production's choice. Source isolated.",
+  "cand_1m": "cand_block_filter_vs_ref(N=32768) pass 512/512; no real 1M prompt run yet"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass"
+}

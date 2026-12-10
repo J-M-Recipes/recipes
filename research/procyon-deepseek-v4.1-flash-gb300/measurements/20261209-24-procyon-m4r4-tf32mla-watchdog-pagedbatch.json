@@ -1,0 +1,15 @@
+{
+ "job": "20261209-24-procyon-m4r4-tf32mla-watchdog-pagedbatch",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "BUILD FAIL: test_paged_kv_design.cpp (g++) includes ds41_paged_kv.cuh; header enables CUDA when __has_include(<cuda_runtime.h>), true in the build container -> kernels parsed by g++; plus -Werror=comment on a backslash-ended comment",
+  "r3_buildfix": "Milo build-script fix (milo-fix-paged-kv-test-build.diff): FAIL at Part 1H flashmla_mma64h_vs_ref 7.45-7.98e-04 (gate 5e-4). Passed: paged-kv design 5/5, 28/28 vLLM, layer-0 7.833e-04, hot_moe_mma16_vs_fp64 1.962e-05 (100% exact), dspark_sampled_rejection 6/6, 51 Rust tests, engine-ffi build",
+  "r4_flashmla_off": "+ milo-diag-flashmla-off.diff, DS41_FLASHMLA_MMA=0: layer-0 2.548e-04; graphs exact (C1 4/4, v6+draft 5/5); FAIL chunk_seq_exact S(T1x6) vs U(T6) rel_l2 2.131e-01",
+  "r5_both_off": "+ DS41_MMA_HOT=0: chunk_seq still 2.131e-01 (identical) -> not the hot MMA",
+  "r6_rtx_min_vt_16": "+ DS41_RTX_MMA_MIN_VT=16: chunk_seq 0.000e+00 PASS -> cause = RTX cold MMA at T>=4 (T=6 chunk uses MMA, T=1 doesn't). Then FAIL paged_batch_c8_vs_single: greedy 0/4, cos 0.638 / 0.369, rel_l2 0.79 / 1.66 (functional bug in multi-sequence path)",
+  "speed": "none measured (the 40-layer bench never reached the timing cases in any round)",
+  "milo_correction": "job 21: Milo said the MMA-16 hot kernel likely had an extra rounding step. Wrong: the per-task half2 reference is the one 3.914e-03 from FP64 (same numbers); MMA-16 is 1.962e-05 from FP64."
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

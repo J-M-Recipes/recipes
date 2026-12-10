@@ -1,0 +1,29 @@
+{
+ "job": "20261209-33-procyon-m6r7-prefill40k-tc5pipe-elastichbm-driftbisect",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "5A baseline (elastic off) all PASS; 5B elastic FAIL paged_batch_c8_prod_mode1(seq0) cos 0.9898, and elastic C1 first token differs from baseline on both test seqs (37419 vs 52376, 15255 vs 270)",
+  "r2_diag_no_pagedbatch": "elastic gates 1,3,4,5 PASS; gate6 FAIL async_mig_ok=0 (mig_ms=2.331 crit_ms=0.000)",
+  "r3_diag_curve_only": "curve ran; numbers not reconciled with --bench-batch (see REPORT)",
+  "baseline_elastic_off": {
+   "C32_ctx0": 856.7,
+   "C32_dspark_ctx0": 1069.1,
+   "C32_dspark_ctx16k": 1001.6,
+   "C8_ctx0": 378.5,
+   "C8_dspark_ctx0": 446.3,
+   "C8_dspark_ctx16k": 460.4,
+   "dspark_code": 243.92,
+   "cold_114k_tok_s": 4682.3,
+   "cold_114k_s": 24.49,
+   "prefill_2.7_16.8K": "6,639-7,352"
+  },
+  "elastic": {
+   "experts_per_layer": "255 -> 314.4 (+2374)",
+   "cold_route_pct_at_load": 4.7,
+   "kv_capacity_tok": "35.56M (HBM 41.99 + Grace 63.98 GiB)",
+   "grace_1m_needle_poisoned": "3/3 exact"
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

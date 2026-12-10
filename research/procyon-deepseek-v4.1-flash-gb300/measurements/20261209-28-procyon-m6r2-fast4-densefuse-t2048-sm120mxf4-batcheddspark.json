@@ -1,0 +1,46 @@
+{
+ "job": "20261209-28-procyon-m6r2-fast4-densefuse-t2048-sm120mxf4-batcheddspark",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "BUILD FAIL -Werror=restrict: verify_batched_ab swizzle test passes d_sw_out as x_bf16 (arg1) and x_out (arg8) of all-__restrict__ k_dev_mhc_post_collapse_rmsnorm_quant (UB). Production call sites do not alias.",
+  "r2": "milo-fix-restrict-alias-test.diff (test-only scratch x_out): GPU GATE PASS (gpu_rc=0, ENG_L40_RC=0, needles 5/5 req, goldens tok0 10/10). Overall FAIL only rust_ws_rc=101: procyon-cli build script emits cargo:rustc-link-arg-tests (invalid for the container's cargo)",
+  "c1_eager_ms": 10.38,
+  "c1_hot_T1_ms": 2.73,
+  "verify6_ms": 26.7,
+  "verify6_hot_ms": 14.06,
+  "dspark_tok_s": {
+   "paris": 86.87,
+   "paris_T1": 76.19,
+   "code": 168.04,
+   "code_T1": 185.81,
+   "thinking": 117.5,
+   "d8000": 129.91,
+   "d16k": 106.84
+  },
+  "batch_tok_s": {
+   "C8_ctx0": 282.7,
+   "C8_dspark_ctx0": 239.9,
+   "C32_ctx0": 491.5,
+   "C32_dspark_ctx0": 471.1,
+   "C8_ctx16k": 265.3,
+   "C8_dspark_ctx16k": 284.2,
+   "C32_ctx16k": 454.3,
+   "C32_dspark_ctx16k": 613.4
+  },
+  "c32_bucket_ctx16k_ms": "total 72.49: hot 40.12, cold_wait 23.42, mla 11.67, eng_cpu 6.76",
+  "prefill_tok_s": {
+   "2.7-16.8K": "2,383-2,502",
+   "cold_114688_T2048": 1595.0,
+   "cold_114k_seconds": 71.9
+  },
+  "bar_vs_pg67c": {
+   "c1_code_T1": "185.8/555.6=0.33x",
+   "c1_prose_T1": "76.2/406.1=0.19x",
+   "C8": "284.2/1267=0.22x",
+   "C32": "613.4/2405=0.26x",
+   "cold_114k_prefill": "1595/39500=0.04x"
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
