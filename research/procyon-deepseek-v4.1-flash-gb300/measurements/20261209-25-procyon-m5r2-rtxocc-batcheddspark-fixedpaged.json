@@ -1,0 +1,22 @@
+{
+ "job": "20261209-25-procyon-m5r2-rtxocc-batcheddspark-fixedpaged",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "FAIL [2/7] rtx_watchdog_deliberate_kill: pre_rc=0 kill_rc=0 post_rc=-5 abort_ms=10000.04 (needs -99 < 3000 ms)",
+  "r2_diag_no_killtest": "milo-diag-skip-watchdog.diff (drop --test-rtx-watchdog): FAIL paged_batch_c8_vs_single (seq0 pf cos 0.9945 rel 0.105, greedy 4/4; seq3 pf token 396 vs 270, greedy 0/4, cos 0.795). paged_single_c1_vs_ref exact (0.000e+00, 4/4).",
+  "passed": "build (header guard fixed), unit/proto, layer-0 dual split 2.813e-04, 28/28 vLLM, engine L1 7.833e-04, flashmla_mma64h under new 1.2e-3 gate, paged indexer MMA 1.5e-07, paged_kernels_vs_single, chunk_seq_exact 0.000e+00, all graphs, 55 Rust tests, engine-ffi build, live-serve/bench/gauntlet self-tests",
+  "rtx_cold_us": {
+   "T4": 122.8,
+   "T16": 126.0,
+   "T32": 129.8,
+   "T64": 158.0,
+   "T32_diverse": 944.4,
+   "T64_diverse": 1829.4
+  },
+  "kv_capacity": "14.09M tokens lossless BF16 (Pg67c 11.8M)",
+  "speed": "none: 40-layer timing cases not reached",
+  "gate_change_flag": "flashmla_mma64h gate moved 5e-4 -> 1.2e-3 + max_ulp<=2 instead of tightening the kernel; engine L1 is 7.833e-04 with it vs 2.548e-04 without"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

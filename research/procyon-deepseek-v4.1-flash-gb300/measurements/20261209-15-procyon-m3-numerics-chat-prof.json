@@ -1,0 +1,20 @@
+{
+ "job": "20261209-15-procyon-m3-numerics-chat-prof",
+ "exit_code": 0,
+ "metrics": {
+  "as_shipped": "clean, zero Milo edits",
+  "vllm_ref": "28/28",
+  "kernel_ab_8_shapes": "PASS (max_ulp <= 8)",
+  "e2e_batched_vs_unbatched": "final_logits rel_l2 2.408e-01 cos 0.977; drift starts L1 (4.7e-4), L2 1.8e-3; router flips from L2",
+  "strict_needle": "4/5 (d4000_chat EOS at token 0)",
+  "chat_template_finding": "checkpoint has no HF chat_template; official encoding/encoding.py chat mode ends '<\uff5cAssistant\uff5c></think>'; Procyon fallback omits '</think>'",
+  "c1_short_ms": {
+   "job14": 29.25,
+   "job15": 21.93,
+   "max_seq_len_both": 9216
+  },
+  "gpu_events_ms_per_tok": "engram 0.43 mhc 2.45 qkv 4.10 mla 1.02 wo 3.48 router 1.09 shared 1.80 hot 6.93 cold_comb 1.12 lm 0.48"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass_with_findings"
+}

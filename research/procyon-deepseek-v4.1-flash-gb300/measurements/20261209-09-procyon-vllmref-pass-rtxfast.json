@@ -1,0 +1,19 @@
+{
+ "job": "20261209-09-procyon-vllmref-pass-rtxfast",
+ "exit_code": 1,
+ "metrics": {
+  "as_shipped": "clean, zero Milo edits",
+  "plain_rope_fix": "layer-0 parity 10/10 with plain RoPE; attn_out now exact vs Antigravity ref",
+  "vllm_ref": "all PASS except vllm_e2e_attn_out rel_l2 2.271e-02 cos 0.99975 (threshold 5e-3); router 24/24 vs vLLM path",
+  "cold_moe_us": {
+   "T4_tiled": 270.7,
+   "T64_tiled": 1307.4,
+   "T64_diverse": 2162.6,
+   "job08_T4": 1842.0,
+   "job08_T64": 11727.2
+  },
+  "dual_vs_single": "routed 2.8e-4, res_l1 1.6e-4"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

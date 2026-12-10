@@ -1,0 +1,31 @@
+{
+ "job": "20261209-34-procyon-m6r8-rtxfast-elastic-tc5-fast4-dspark-c2c",
+ "exit_code": 134,
+ "metrics": {
+  "r1_as_shipped": "test_rtx_chunk64_opt abort: glibc '*** longjmp causes uninitialized stack frame ***' (_FORTIFY_SOURCE longjmp_chk vs _longjmp across ucontext fibers); 5A PASS; 5B elastic: gates 1,3,4,5,6 PASS (gate1 bit_exact=1), second paged_batch_c8_bitexact_mode0_elastic_evict FAIL seq3 3/4 rel 6.0e-2; mode0 first token pool-on != pool-off (37419 vs 52376, 396 vs 270)",
+  "r2_milo_fix_fortify_plus_diag_curve": "MILO-FIX -U_FORTIFY_SOURCE on that host test -> units 15/15 PASS; MILO-DIAG 5B without verify flags (not a pass) -> curve + bench",
+  "baseline_r1": {
+   "C8_ctx0": 389.9,
+   "C8_dspark_ctx0": 444.5,
+   "C32_ctx0": 852.4,
+   "C32_dspark_ctx0": 939.3,
+   "C8_dspark_ctx16k": 521.4,
+   "C32_dspark_ctx16k": 1018.4,
+   "cold_114k_s": 26.41,
+   "c32_cold_wait_ms": 19.78,
+   "rtx_TB_s_C32": 1.4
+  },
+  "elastic_bench_batch_r2_real_prompts": {
+   "C32_ctx0": 582.4,
+   "C8_ctx0": 274.0,
+   "C32_hot_ms": 33.27,
+   "C32_cold_wait_ms": 14.54,
+   "C32_eng_cpu_ms": 14.23
+  },
+  "elastic_curve_r2_synthetic": "C32 ctx0 20.79 ms (hot 12.39) vs bench-batch 54.95 ms (hot 33.27): NOT reconciled",
+  "readmission_after_1M": "2374 experts, 44.6 GB in 3346 ms (13.3 GB/s), residency back to 314.4/L",
+  "drift_bisect": "d8000 and d16k first attn divergence at L2 (first compressed / kv-source / index-source layer); paris at L8-9"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

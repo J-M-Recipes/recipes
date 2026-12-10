@@ -1,0 +1,17 @@
+{
+ "job": "20261209-23-procyon-m4-flashmla-parstreams-v6graph-stochdspark",
+ "exit_code": 1,
+ "metrics": {
+  "package": "complete (73 files), thanks",
+  "r1_as_shipped": "GATE FAIL at [4/6]: engine_L1_res_l1_vs_l0fwd rel_l2 1.878e-03 (job 21 as shipped 2.580e-04); 40-layer stage never ran",
+  "r2_diag_DS41_FLASHMLA_MMA_0": "your shipped switch, no edits. [4/6] PASS rel_l2 2.580e-04 -> FlashMLA-MMA is the layer-0 regression. [5/6] RTX worker 'illegal memory access' right after load; engine then waited 36 peer4 cold timeouts until the 900 s inner timeout (rc 124). No speed numbers.",
+  "passed": "unit/proto, layer-0 dual split-MoE, 28/28 vLLM (r1 and r2), 45 Rust tests, engine-ffi build, bench + gauntlet self-tests",
+  "asks": [
+   "fix FlashMLA-MMA exactness (or keep it off)",
+   "find the RTX worker IMA (V4 MMA at T>=4 is the new RTX code; add a DS41_ switch for it)",
+   "fail fast: if the RTX worker dies, abort the step and the process on the first cold timeout instead of waiting per layer"
+  ]
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

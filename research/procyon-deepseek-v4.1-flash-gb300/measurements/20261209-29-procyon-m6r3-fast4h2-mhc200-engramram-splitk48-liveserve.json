@@ -1,0 +1,45 @@
+{
+ "job": "20261209-29-procyon-m6r3-fast4h2-mhc200-engramram-splitk48-liveserve",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "FAIL engine_L1_res_l1_vs_l0fwd rel 1.02e-3 > 1e-3 (jobs 25-28: 7.8e-4). Rust workspace + build fixed.",
+  "r2_diag_FAST4_H2_0": "layer-0 back to 7.84e-4 PASS; then hot_moe_fast4_h2_vs_fp64 FAIL 3.914e-3 / 62.45% exact (gates even when H2 disabled)",
+  "r3_diag_h2_gate_only_when_enabled": "paged_batch_c8_bitexact_mode0 FAIL rel 1.15e-1 (job 26/28: 0.000)",
+  "r4_diag_plus_RTX_FAST4_0": "mode0 bit-exact again (0.000e+00, greedy 4/4); prod_mode1 seq0 pf cos 0.98977 < 0.99 (greedy 4/4): borderline",
+  "r5_diag_timing_paged_verify_dropped": "rc=0 (not a pass)",
+  "hot_moe_telem": {
+   "T1": "5.3 exp/L, 4.00 GB, 2.77 ms, 1.44 TB/s",
+   "T6": "17.7-20.4 exp/L, 13.3-15.4 GB, 13.3 ms, 1.00-1.16 TB/s",
+   "T8": "22.5-23.8 exp/L, 16.9-17.9 GB, 12.8-13.6 ms, 1.24-1.39 TB/s",
+   "T32": "57-65 exp/L, 43-49 GB, 38-43 ms, 1.13-1.14 TB/s",
+   "T2048": "165 exp/L, unique 124 GB, read 466-482 GB (3.9x), 385-397 ms, 0.31 unique / 1.21 read TB/s"
+  },
+  "c1_eager_ms": 10.48,
+  "verify6_ms": 25.69,
+  "verify6_hot_ms": 13.35,
+  "dspark_tok_s": {
+   "paris": 105.86,
+   "paris_T1": 100.51,
+   "code": 200.71,
+   "code_T1": 180.73,
+   "thinking": 122.83,
+   "d8000": 134.63
+  },
+  "batch_tok_s": {
+   "C8_ctx0": 345.9,
+   "C8_dspark_ctx0": 262.8,
+   "C32_ctx0": 609.3,
+   "C32_dspark_ctx0": 706.1,
+   "C8_ctx16k": 315.8,
+   "C8_dspark_ctx16k": 443.3,
+   "C32_ctx16k": 601.1,
+   "C32_dspark_ctx16k": 566.0
+  },
+  "prefill_tok_s": {
+   "2.7-16.8K": "2,324-2,494",
+   "cold_114688_T2048": 1559.8
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
