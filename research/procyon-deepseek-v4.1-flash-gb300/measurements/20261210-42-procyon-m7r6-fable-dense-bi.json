@@ -1,0 +1,50 @@
+{
+ "job": "20261210-42-procyon-m7r6-fable-dense-bi",
+ "exit_code": 0,
+ "metrics": {
+  "milo_verdict": "Fable's batch-invariant dense works (rows bit-identical) but costs 0.78 ms; prefer job 43's route",
+  "c1_ctx0_greedy_med": 227.9,
+  "c1_ctx0_t1_med": 198.1,
+  "c1_ctx16k_greedy_med": 174.1,
+  "c1_ctx16k_t1_med": 181.9,
+  "five_class_t1_mean": 246.0,
+  "dspark_vs_eager": {
+   "factual_paris_warm": "64/64",
+   "code_lis": "128/128",
+   "d1800_thinking": "28/28",
+   "d8000_longgen": "126/128",
+   "d16k_longgen": "42/128"
+  },
+  "dspark_code_tok_s": 305.9,
+  "batch_eager": {
+   "C8_ctx0": 459.0,
+   "C32_ctx0": 1041.7,
+   "C8_ctx16384": 410.6,
+   "C32_ctx16384": 919.4
+  },
+  "batch_dspark_3seed_median": {
+   "C8_ctx0": 455.8,
+   "C32_ctx0": 673.1,
+   "C8_ctx16384": 403.5,
+   "C32_ctx16384": 692.4
+  },
+  "cold_prefill_114k_s": 28.076,
+  "cold_prefill_tok_s": 4084.9,
+  "prefill_chunk_4096_ms": [
+   {
+    "pos": 0,
+    "total": 989.57,
+    "hot": 187.0,
+    "cold_wait": 416.78
+   },
+   {
+    "pos": 110592,
+    "total": 800.56,
+    "hot": 193.23,
+    "cold_wait": 417.13
+   }
+  ]
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass"
+}

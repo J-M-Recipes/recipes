@@ -1,0 +1,104 @@
+{
+ "job": "20261209-35-procyon-m6r9-move1-graph-pdl-5class-l2cr2-elasticfix",
+ "exit_code": 1,
+ "metrics": {
+  "r1_as_shipped": "Part 3C l2_cr2 FAIL: comp_kv/idx_k/ring bitdiff 0, topk 3072/3072, but 40L e2e greedy 4/6 (even) 5/6 (odd); blocked 5A benches",
+  "r2_milo_diag": "--verify-batched-ab dropped from the 5A command; NOT A PASS",
+  "move1_code_lis": {
+   "t1_uninst_ms": {
+    "before": 9.85,
+    "graph_only": 9.43,
+    "after": 9.0
+   },
+   "t6_uninst_ms": {
+    "before": 16.92,
+    "graph_only": 15.94,
+    "after": 15.57
+   },
+   "t6_dense7_ms": {
+    "before": 13.57,
+    "graph_only": 11.81,
+    "after": 11.55
+   },
+   "dspark_tok_s": {
+    "before": 233.3,
+    "graph_only": 251.0,
+    "after": 247.5
+   },
+   "t1_dense_gpu_busy_pct": 93.8,
+   "t6_dense_gpu_busy_pct": 98.8,
+   "bit_exact": true
+  },
+  "move1_paris": {
+   "dspark_tok_s": {
+    "before": 108.7,
+    "graph_only": 115.8,
+    "after": 118.5
+   },
+   "t6_dense_gpu_busy_pct": 99.0
+  },
+  "t6_buckets_code_lis_before_ms": {
+   "hot": 9.6,
+   "shared": 5.52,
+   "wo": 1.96,
+   "qkv": 1.93,
+   "mhc": 1.79,
+   "mla": 1.34,
+   "router": 0.8
+  },
+  "dspark_tok_s": {
+   "code": 252.34,
+   "paris": 112.51,
+   "thinking": 167.89,
+   "d8000": 166.79,
+   "d16k": 126.53
+  },
+  "dspark_vs_eager": {
+   "paris": "57/64",
+   "code": "128/128",
+   "thinking": "16/28",
+   "d8000": "125/128",
+   "d16k": "1/128"
+  },
+  "bar_instruments_in_engine": {
+   "c1_ctx0_greedy_med": 149.8,
+   "c1_ctx0_t1_med": 158.9,
+   "c1_ctx16k_greedy_med": 132.1,
+   "c1_ctx16k_t1_med": 117.6,
+   "five_class_t1_mean": 193.3,
+   "five_class": {
+    "prose": 150.7,
+    "structured": 172.1,
+    "code": 224.6,
+    "shell": 213.6,
+    "tool_json": 205.3
+   }
+  },
+  "batch_tok_s": {
+   "C8_ctx0": 378.2,
+   "C8_dspark_ctx0": 426.6,
+   "C32_ctx0": 832.5,
+   "C32_dspark_ctx0": 978.3,
+   "C8_ctx16k": 353.8,
+   "C8_dspark_ctx16k": 729.1,
+   "C32_ctx16k": 802.7,
+   "C32_dspark_ctx16k": 962.3
+  },
+  "prefill": {
+   "cold_114k_s": 33.66,
+   "cold_114k_tok_s": 3407.0
+  },
+  "goldens": {
+   "first_token": "10/10",
+   "identical_to_some_prod_pass": "5/10"
+  },
+  "elastic": {
+   "gate1": "FAIL rel_l2 3.106e-03 max_ulp 15360 (6-expert hot/cold split)",
+   "gate2": "PASS epoch 1->11",
+   "gates_3_4_5_6": "PASS",
+   "real_prompt_bench": "not run"
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

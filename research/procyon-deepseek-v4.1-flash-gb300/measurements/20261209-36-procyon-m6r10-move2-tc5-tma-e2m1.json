@@ -1,0 +1,85 @@
+{
+ "job": "20261209-36-procyon-m6r10-move2-tc5-tma-e2m1",
+ "exit_code": 1,
+ "metrics": {
+  "r0_as_shipped": "payload shipped as procyon.tar.gz; script expects payload/procyon/ -> cp: cannot stat",
+  "r1_milo_fix_1": "tarball extracted verbatim -> test_tc5_tma_e2m1.cpp:1439/1442 -Werror=array-bounds (dummy[64]+offset)",
+  "r2_milo_fix_2": "test-only uintptr_t compare; kernel untouched; all numbers below",
+  "move2_code_lis": {
+   "t6_hot_ms": [
+    9.34,
+    4.64
+   ],
+   "t6_uninst_ms": [
+    15.59,
+    11.02
+   ],
+   "t1_uninst_ms": [
+    9.0,
+    8.69
+   ],
+   "dspark_tok_s": [
+    255.3,
+    342.4
+   ],
+   "tok_match": "128/128"
+  },
+  "move2_paris": {
+   "t6_hot_ms": [
+    9.07,
+    4.62
+   ],
+   "dspark_tok_s": [
+    115.9,
+    150.6
+   ],
+   "tok_match": "24/64"
+  },
+  "move2_verdict": "FAIL_CORRECTNESS (40L TMA=1 vs TMA=0 not bit-identical: paris T1 rel 3.160e-02, T6 rel 5.778e-02; code T1 rel 5.646e-02, T6 bit-identical)",
+  "tma_split_TB_s": {
+   "V6_w1w3": 3.45,
+   "V6_w2": 3.58,
+   "C32_w1w3": 4.33,
+   "C32_w2": 3.12,
+   "C1_w1w3": 2.64,
+   "C1_w2": 2.4
+  },
+  "dspark_vs_eager": {
+   "paris": "25/64",
+   "code": "128/128",
+   "thinking": "5/28",
+   "d8000": "42/128",
+   "d16k": "36/120"
+  },
+  "bar_instruments_in_engine": {
+   "c1_ctx0_greedy_med": 217.4,
+   "c1_ctx0_t1_med": 224.3,
+   "c1_ctx16k_greedy_med": 182.2,
+   "c1_ctx16k_t1_med": 177.3,
+   "five_class_t1_mean": 277.1,
+   "five_class": {
+    "prose": 215.9,
+    "structured": 245.0,
+    "code": 316.8,
+    "shell": 308.7,
+    "tool_json": 299.2
+   }
+  },
+  "batch_tok_s": {
+   "C8_ctx0": 457.0,
+   "C8_dspark_ctx0": 669.5,
+   "C32_ctx0": 1117.6,
+   "C32_dspark_ctx0": 1108.8,
+   "C8_ctx16k": 404.5,
+   "C8_dspark_ctx16k": 586.2,
+   "C32_ctx16k": 925.9,
+   "C32_dspark_ctx16k": 1015.2
+  },
+  "prefill": {
+   "cold_114k_s": 26.408,
+   "cold_114k_tok_s": 4342.9
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
