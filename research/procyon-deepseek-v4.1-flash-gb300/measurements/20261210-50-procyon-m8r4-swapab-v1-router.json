@@ -1,0 +1,145 @@
+{
+ "job": "20261210-50-procyon-m8r4-swapab-v1-router",
+ "exit_code": 0,
+ "metrics": {
+  "verdict": "KILL confirmed: router V2 row-exact but slower at T=6; keep V1",
+  "arm": "DS41_SWAPAB_ROUTER_V2",
+  "job_gate_verdict": "KILL_ROUTER",
+  "milo_override": false,
+  "bar_instruments_measured_with_arm_on": true,
+  "router_ab": {
+   "factual_paris_warm": {
+    "router_t6_us": [
+     615.3,
+     933.2
+    ],
+    "dense6_ms": [
+     6.171,
+     6.47
+    ],
+    "t6_uninst_ms": [
+     10.72,
+     11.05
+    ],
+    "router_t1_us": [
+     596.4,
+     562.7
+    ],
+    "t1_uninst_ms": [
+     8.45,
+     8.41
+    ],
+    "rows0_5_bd": [
+     0,
+     0
+    ],
+    "exact_vs_eager": [
+     "64/64",
+     "64/64"
+    ],
+    "arm0_vs_arm1": "24/64",
+    "dspark_greedy_tok_s": [
+     174.5,
+     143.2
+    ],
+    "dspark_t1_tok_s": [
+     157.1,
+     140.5
+    ]
+   },
+   "code_lis": {
+    "router_t6_us": [
+     618.7,
+     933.7
+    ],
+    "dense6_ms": [
+     6.223,
+     6.529
+    ],
+    "t6_uninst_ms": [
+     10.75,
+     11.06
+    ],
+    "router_t1_us": [
+     597.9,
+     566.0
+    ],
+    "t1_uninst_ms": [
+     8.43,
+     8.4
+    ],
+    "rows0_5_bd": [
+     0,
+     0
+    ],
+    "exact_vs_eager": [
+     "128/128",
+     "128/128"
+    ],
+    "arm0_vs_arm1": "128/128",
+    "dspark_greedy_tok_s": [
+     373.6,
+     352.3
+    ],
+    "dspark_t1_tok_s": [
+     297.5,
+     320.2
+    ]
+   }
+  },
+  "c1_ctx0_greedy_median_tok_s": 230.8,
+  "c1_ctx0_t1_median_tok_s": 228.7,
+  "c1_16k_greedy_median_tok_s": 210.3,
+  "c1_16k_t1_median_tok_s": 197.7,
+  "five_class_t1_mean_tok_s": 288.2,
+  "five_class_tok_s": {
+   "prose": 217.2,
+   "structured": 257.9,
+   "code": 345.2,
+   "shell": 316.7,
+   "tool_json": 304.2
+  },
+  "dspark_code_lis_greedy_tok_s": 356.16,
+  "c8_eager_ctx0_tok_s": 517.9,
+  "c8_eager_16k_tok_s": 446.6,
+  "c32_eager_ctx0_tok_s": 1106.0,
+  "c32_eager_16k_tok_s": 963.7,
+  "c8_c32_dspark_three_seed_medians": "not run (drafter off at >= 3 sequences)",
+  "cold_114k_prefill_s": 22.246,
+  "cold_114k_prefill_tok_s": 5155.6,
+  "cold_prefill_unprof_wall_ms": 22245.53,
+  "cold_prefill_prof_wall_ms": 21507.66,
+  "cold_prefill_gb_active_ms": 14667.39,
+  "cold_prefill_gb_idle_ms": 6840.27,
+  "drafter_vs_eager": {
+   "factual_paris_warm": "64/64",
+   "code_lis": "128/128",
+   "d1800_thinking": "28/28",
+   "d8000_longgen": "128/128",
+   "d16k_longgen": "128/128"
+  },
+  "goldens_identical": "6/10",
+  "goldens_first_token": "10 / 10",
+  "needles": {
+   "STRICT_REQUIRED": "5/5",
+   "STRICT_ALL": "6/8",
+   "NEEDLE_RC": 0
+  },
+  "l1_after_qkv_batched_vs_fp64_rel_l2": "1.197e-02",
+  "rcs": {
+   "UNIT_PROTO_RC": "0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0",
+   "L0_M3P_RC": "0/0",
+   "VLLM_REF_RC": 0,
+   "ENG_L1_RC": 0,
+   "VERIFY_AB_RC": 0,
+   "ENG_L40_RC": 0,
+   "GOLD_RC": 0,
+   "SELFTEST_RC": "0/0/0/0/0",
+   "RUST_STATUS": "workspace_pass",
+   "RUST_FFI_STATUS": "ffi_build_pass",
+   "FINAL_RC": 0
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

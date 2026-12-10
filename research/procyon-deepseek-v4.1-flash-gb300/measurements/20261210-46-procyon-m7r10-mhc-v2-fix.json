@@ -1,0 +1,50 @@
+{
+ "job": "20261210-46-procyon-m7r10-mhc-v2-fix",
+ "exit_code": 0,
+ "metrics": {
+  "milo_verdict": "mHC v2 MODE_B saves 0.49 ms but breaks drafter exactness on code; gate let it through",
+  "c1_ctx0_greedy_med": 227.4,
+  "c1_ctx0_t1_med": 215.6,
+  "c1_ctx16k_greedy_med": 183.9,
+  "c1_ctx16k_t1_med": 175.9,
+  "five_class_t1_mean": 266.9,
+  "dspark_vs_eager": {
+   "factual_paris_warm": "64/64",
+   "code_lis": "42/128",
+   "d1800_thinking": "28/28",
+   "d8000_longgen": "47/127",
+   "d16k_longgen": "42/128"
+  },
+  "dspark_code_tok_s": 365.7,
+  "batch_eager": {
+   "C8_ctx0": 486.7,
+   "C32_ctx0": 1073.4,
+   "C8_ctx16384": 435.6,
+   "C32_ctx16384": 906.8
+  },
+  "batch_dspark_3seed_median": {
+   "C8_ctx0": 388.3,
+   "C32_ctx0": 674.9,
+   "C8_ctx16384": 395.0,
+   "C32_ctx16384": 616.6
+  },
+  "cold_prefill_114k_s": 27.776,
+  "cold_prefill_tok_s": 4129.0,
+  "prefill_chunk_4096_ms": [
+   {
+    "pos": 0,
+    "total": 891.01,
+    "hot": 187.54,
+    "cold_wait": 416.82
+   },
+   {
+    "pos": 110592,
+    "total": 797.38,
+    "hot": 193.26,
+    "cold_wait": 417.2
+   }
+  ]
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

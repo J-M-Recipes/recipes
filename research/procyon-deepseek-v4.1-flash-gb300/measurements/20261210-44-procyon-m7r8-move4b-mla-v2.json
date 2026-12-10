@@ -1,0 +1,50 @@
+{
+ "job": "20261210-44-procyon-m7r8-move4b-mla-v2",
+ "exit_code": 1,
+ "metrics": {
+  "milo_verdict": "FAIL parity: MLA v2 is fast but numerically wrong, not just reordered",
+  "c1_ctx0_greedy_med": 208.7,
+  "c1_ctx0_t1_med": 214.3,
+  "c1_ctx16k_greedy_med": 221.3,
+  "c1_ctx16k_t1_med": 192.6,
+  "five_class_t1_mean": 273.3,
+  "dspark_vs_eager": {
+   "factual_paris_warm": "24/64",
+   "code_lis": "128/128",
+   "d1800_thinking": "28/28",
+   "d8000_longgen": "56/128",
+   "d16k_longgen": "1/116"
+  },
+  "dspark_code_tok_s": 350.6,
+  "batch_eager": {
+   "C8_ctx0": 487.8,
+   "C32_ctx0": 998.5,
+   "C8_ctx16384": 461.5,
+   "C32_ctx16384": 894.6
+  },
+  "batch_dspark_3seed_median": {
+   "C8_ctx0": 392.8,
+   "C32_ctx0": 674.2,
+   "C8_ctx16384": 397.8,
+   "C32_ctx16384": 630.1
+  },
+  "cold_prefill_114k_s": 28.071,
+  "cold_prefill_tok_s": 4085.7,
+  "prefill_chunk_4096_ms": [
+   {
+    "pos": 0,
+    "total": 915.2,
+    "hot": 187.18,
+    "cold_wait": 410.05
+   },
+   {
+    "pos": 110592,
+    "total": 796.58,
+    "hot": 193.21,
+    "cold_wait": 416.99
+   }
+  ]
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

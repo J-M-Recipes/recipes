@@ -1,0 +1,53 @@
+{
+ "job": "20261210-48-procyon-m8r2-move4a-v2-hotmoe",
+ "exit_code": 101,
+ "metrics": {
+  "milo_verdict": "FAIL only on Rust FFI link (rc=101); all 23 C++ suites pass; Move4A-V2 KILL confirmed, v1 wins T6 3.59 vs 3.87 ms; prefill 27.20->20.52 s",
+  "fail_cause": "linking with cc failed; could not compile procyon-ffi (lib test) at [6/7]",
+  "move4a_v2": {
+   "verdict": "KILL_MOVE4A_V2",
+   "hot_ms": {
+    "pp0": 4.43,
+    "pp_v1": 3.59,
+    "pp_v2": 3.87
+   },
+   "v2_vs_v1_bd": {
+    "T1": 0,
+    "T6": 0
+   },
+   "t6_vs_6xt1_bd": 775680
+  },
+  "c1_ctx0_greedy_med": 246.0,
+  "c1_ctx0_t1_med": 231.6,
+  "c1_ctx16k_greedy_med": 193.7,
+  "c1_ctx16k_t1_med": 214.6,
+  "five_class_t1_mean": 278.0,
+  "five_class": {
+   "prose": 233.2,
+   "structured": 253.9,
+   "code": 344.4,
+   "shell": 313.7,
+   "tool_json": 244.6
+  },
+  "dspark_code_tok_s": 362.4,
+  "dspark_vs_eager": {
+   "paris": "39/64",
+   "code": "128/128",
+   "thinking": "4/28",
+   "d8000": "103/128",
+   "d16k": "1/128"
+  },
+  "batch_eager": {
+   "C8_ctx0": 494.5,
+   "C32_ctx0": 1187.2,
+   "C8_ctx16k": 444.3,
+   "C32_ctx16k": 1004.4
+  },
+  "cold_prefill_114k_s": 20.518,
+  "cold_prefill_tok_s": 5589.5,
+  "goldens": "5/10",
+  "unit_rc": "all 0 (23 suites)"
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
