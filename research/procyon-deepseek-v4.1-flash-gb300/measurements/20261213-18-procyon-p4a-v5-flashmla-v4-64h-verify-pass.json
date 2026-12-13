@@ -1,0 +1,222 @@
+{
+ "job": "20261213-18-procyon-p4a-v5-flashmla-v4-64h-verify-pass",
+ "exit_code": 1,
+ "metrics": {
+  "failed_gate": "P4-PARITY identical C32 ctx16384",
+  "final_rc": 1,
+  "eng_l40_rc": 1,
+  "verify_ab_rc": 0,
+  "eng_l1_rc": 0,
+  "vllm_ref_rc": 0,
+  "l0_m3p_rc": [
+   0,
+   0
+  ],
+  "needle_rc": 0,
+  "gold_rc": 0,
+  "ptxas_rc": 0,
+  "spills": 0,
+  "unit_suites": 59,
+  "unit_proto_rc_all": 0,
+  "rust_workspace_pass": true,
+  "rust_ffi_build_pass": true,
+  "c1_ctx0_greedy_tok_s": 199.38,
+  "c1_ctx0_med_ms": 5.02,
+  "c1_ctx0_t1_tok_s": null,
+  "c1_ctx16k_tok_s": 175.18,
+  "five_class_mean_tok_s": null,
+  "c8_eager_ctx0_tok_s": 724.1,
+  "c8_eager_ctx16k_tok_s": 618.4,
+  "c32_eager_ctx0_tok_s": 1690.1,
+  "c32_eager_ctx16k_tok_s": 1573.2,
+  "three_seed_medians_tok_s": {
+   "c8_eager": null,
+   "c32_eager": null,
+   "c8_dspark": null,
+   "c32_dspark": null
+  },
+  "cold_114k_prefill_tok_s": null,
+  "prefill_16k_tok_s": 8872.9,
+  "prefill_chunk_buckets": null,
+  "dspark_active": 0,
+  "drafter_vs_eager_by_case": null,
+  "eager_cases_tok_s": {
+   "factual_paris_cold": 194.7,
+   "factual_paris_warm": 194.19,
+   "c1_ctx0": 199.38,
+   "c1_ctx16k": 175.18,
+   "code_lis": 200.15,
+   "profile_c1_warm": 92.53,
+   "profile_c1_3k": 86.63,
+   "profile_c1_16k": 85.06,
+   "d1800_diverse": 177.68,
+   "d4000_diverse": 181.35,
+   "d1800_chat": 176.94,
+   "d4000_chat": 178.75,
+   "d8000_chat": 178.91,
+   "d1800_thinking": 184.09,
+   "d8000_longgen": 182.41,
+   "d16k_longgen": 178.53
+  },
+  "strict_required": "7/7",
+  "strict_all": "8/8",
+  "golden_first_token": "10/10",
+  "golden_full_any_pass": "6/10",
+  "paris_prefix_cold": "38/64",
+  "paris_prefix_warm": "45/64",
+  "active_c16_needles": {
+   "steps": 200,
+   "off_required": "13/14",
+   "on_required": "14/14",
+   "off_all": "15/16",
+   "on_all": "16/16",
+   "off_miss_case": "d16k_longgen",
+   "off_miss_slot": 8,
+   "first_diff_step": 6,
+   "both_hit_slot": 7
+  },
+  "active_c32_needles": null,
+  "stock_kl": null,
+  "stock_perplexity": null,
+  "p4_abba_16k": [
+   {
+    "mode": "distinct",
+    "C": 16,
+    "off_ms": 17.2259,
+    "on_ms": 16.9409,
+    "pct": -1.65,
+    "tok_match": 16,
+    "step1_match": 15,
+    "min_cos": 0.9192209,
+    "max_rel": 0.4811,
+    "mean_kl": 0.03067,
+    "max_kl": 0.4519,
+    "worst_s": 0,
+    "nans": 0
+   },
+   {
+    "mode": "distinct",
+    "C": 32,
+    "off_ms": 22.1762,
+    "on_ms": 21.398,
+    "pct": -3.51,
+    "p95_ms_off_on": [
+     22.5136,
+     21.6088
+    ],
+    "aa_pct": [
+     0.29,
+     0.41
+    ],
+    "mla_ms_off_on": [
+     2.899,
+     2.257
+    ],
+    "hot_ms_off_on": [
+     13.151,
+     12.964
+    ],
+    "tok_match": 32,
+    "step1_match": 32,
+    "min_cos": 0.9260118,
+    "max_rel": 0.4515,
+    "mean_kl": 0.009108,
+    "max_kl": 0.1493,
+    "nans": 0
+   },
+   {
+    "mode": "identical",
+    "C": 16,
+    "off_ms": 12.5396,
+    "on_ms": 12.3207,
+    "pct": -1.75,
+    "aa_pct": [
+     2.01,
+     1.78
+    ],
+    "tok_match": 16,
+    "step1_match": 16,
+    "min_cos": 0.9884654,
+    "max_rel": 0.1523,
+    "mean_kl": 2.58e-05,
+    "max_kl": 3.512e-05,
+    "nans": 0
+   },
+   {
+    "mode": "identical",
+    "C": 32,
+    "off_ms": 14.9636,
+    "on_ms": 14.1533,
+    "pct": -5.42,
+    "tok_match": 32,
+    "step1_match": 32,
+    "min_cos": 0.9709053,
+    "max_rel": 0.2489,
+    "mean_kl": 4.097e-05,
+    "max_kl": 5.617e-05,
+    "aa_min_cos": 1.0,
+    "aa_max_rel": 0,
+    "nans": 0
+   }
+  ],
+  "p4_parity_cells": 6,
+  "inactive_c8_16k_max_kl": 0,
+  "inactive_c32_ctx0_max_kl": 0,
+  "c16_slot_perm": {
+   "swap": [
+    0,
+    7
+   ],
+   "worst_s": 12,
+   "max_kl": 0.03495
+  },
+  "t6_vs_6xt1_logits_bd": "0/129280",
+  "c8_mode1": {
+   "seq0_match": "4/4",
+   "seq0_rel_l2": 0.1247,
+   "seq0_cos": 0.9922006,
+   "seq3_free": "0/4",
+   "seq3_matched_prefill": "4/4"
+  },
+  "prior_p4a_v4": {
+   "c1_ctx0_tok_s": 199.11,
+   "c1_ctx16k_tok_s": 174.61,
+   "c8_ctx0_ctx16k_tok_s": [
+    723.9,
+    620.7
+   ],
+   "c32_ctx0_ctx16k_tok_s": [
+    1690.2,
+    1572.8
+   ],
+   "prefill_16k_tok_s": 8874.6,
+   "golden_full_any_pass": "4/10",
+   "distinct_c16_max_kl": 0.4405,
+   "distinct_c32_max_kl": 0.5276,
+   "distinct_c32_pct": -3.53
+  },
+  "pg67c_tok_s": {
+   "c1_ctx0_plain": 188.1,
+   "c1_ctx0": 389.4,
+   "c1_ctx16k_plain": 185.6,
+   "c1_ctx16k": 365.0,
+   "five_class_mean": 498.9,
+   "code": 555.6,
+   "c8_ctx0_ctx16k": [
+    1267,
+    1272
+   ],
+   "c32_ctx0_ctx16k": [
+    2405,
+    2407
+   ],
+   "cold_114k_prefill": 39500
+  },
+  "goals": {
+   "plain_step_below_ms": 5.0,
+   "prefill_tok_s": 55000
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
