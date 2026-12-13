@@ -1,0 +1,219 @@
+{
+ "job": "20261213-00-procyon-r36-c1-attrib-16k-boundary-woaprol-v2",
+ "exit_code": 1,
+ "metrics": {
+  "PTXAS_RC": 0,
+  "ptxas_families": 26,
+  "total_spills": 0,
+  "unit_suites": 57,
+  "unit_rc_counts": {
+   "0": 57
+  },
+  "L0_M3P_RC": [
+   0,
+   0
+  ],
+  "VLLM_REF_RC": 0,
+  "ENG_L1_RC": 0,
+  "VERIFY_AB_RC": 0,
+  "ENG_L40_RC": 1,
+  "R36_ATTRIB_RC": 1,
+  "SUMMARY_PF_R6_LADDER_RC": 0,
+  "SUMMARY_QUALITY_5D_RC": 0,
+  "SELFTEST_RC": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "FINAL_RC": 1,
+  "previous_job_99_runner_rc": 2,
+  "paged_verify": {
+   "cuda_error_line": 1160,
+   "single_c1_greedy": [
+    4,
+    4
+   ],
+   "regular_kernels": 749,
+   "regular_unknown": 748,
+   "paged_kernels": 749,
+   "paged_unknown": 748
+  },
+  "attribution": {
+   "maxS": 20480,
+   "boundary_ms": {
+    "16383": null,
+    "16384": null,
+    "16385": null
+   },
+   "ctx0_128_327_b_minus_a_ms": {
+    "AA_NOISE": 0.259,
+    "WQKV_V3": 0.508,
+    "WOA_E4M3_FUSED_MLA": 0.045,
+    "W2_MIDDOT_PF": 0.054,
+    "ROUTER_V5": 0.171,
+    "EARLY_SHARED": 0.14,
+    "WOA_PREWAIT_PROL": 0.014,
+    "LM_HEAD_MXFP8": 0.08
+   },
+   "wqkv_v3_ab_median_ms": [
+    5.484,
+    5.993
+   ],
+   "wqkv_v3_ab_p95_ms": [
+    6.24,
+    6.489
+   ],
+   "router_ctx0": {
+    "eligible": 8000,
+    "fallback_begin_dev": 8000,
+    "direct_sent": 0,
+    "cold_direct_peer": 2547
+   },
+   "wo_a_cold_base_prologue_us": {
+    "e4m3": [
+     9.7,
+     8.27
+    ],
+    "bf16": [
+     8.72,
+     9.48
+    ]
+   },
+   "wo_a_l0": {
+    "bf16_q_diff": 0,
+    "bf16_s_diff": 0,
+    "e4m3_q_diff": 0,
+    "e4m3_s_diff": 0
+   },
+   "quality_pairs": {
+    "lm_head_mxfp8_vs_bf16": {
+     "steps": 16,
+     "top1": 16,
+     "top5": 16,
+     "max_kl": 0.002515,
+     "max_js": 0.0006338,
+     "nans": 0
+    },
+    "woa_prewait_prol_bf16_mask4": {
+     "steps": 16,
+     "top1": 16,
+     "top5": 16,
+     "max_kl": 0,
+     "nans": 0
+    },
+    "woa_prewait_prol_e4m3_mask6": {
+     "steps": 16,
+     "top1": 16,
+     "top5": 16,
+     "max_kl": 0,
+     "nans": 0
+    }
+   }
+  },
+  "verify_ab": {
+   "new_c1_vs_batched_bd": [
+    0,
+    129280
+   ],
+   "batched_vs_fp64": {
+    "bd": [
+     129280,
+     129280
+    ],
+    "rel_l2": 0.1253,
+    "cos": 0.9921735
+   },
+   "c8_mode1_seq3": {
+    "decode_greedy": [
+     4,
+     4
+    ],
+    "batch_prefill_greedy": [
+     0,
+     4
+    ],
+    "prefill_ids": [
+     270,
+     396
+    ],
+    "free_cos": 0.6472469,
+    "teacher_forced_cos": 0.9979829,
+    "job_97_free_cos": 0.7410878
+   }
+  },
+  "mock_only": {
+   "ctx0_tps": 884.85,
+   "needles": [
+    2,
+    2
+   ]
+  },
+  "goldens_prepared": 10,
+  "goldens_passed": null,
+  "needles_prepared": 8,
+  "needles_passed": null,
+  "stock_perplexity": null,
+  "dspark": 0,
+  "prepared_cases": 16,
+  "drafter_vs_eager_pairs": [],
+  "live_tps": {
+   "c1_ctx0_greedy_median": null,
+   "c1_ctx0_t1_median": null,
+   "c1_16k_greedy_median": null,
+   "five_class_mean": null,
+   "c8_eager_ctx0_16k": [
+    null,
+    null
+   ],
+   "c8_dspark_three_seed_medians_ctx0_16k": [
+    null,
+    null
+   ],
+   "c32_eager_ctx0_16k": [
+    null,
+    null
+   ],
+   "c32_dspark_three_seed_medians_ctx0_16k": [
+    null,
+    null
+   ],
+   "cold_114k_full40": null,
+   "cold_114k_ced": null
+  },
+  "job_97_tps": {
+   "c1_ctx0_greedy": 189.83,
+   "c1_16k_greedy": 165.63,
+   "c8_eager_ctx0_16k": [
+    683.9,
+    607.2
+   ],
+   "c32_eager_ctx0_16k": [
+    1505.8,
+    1311.4
+   ],
+   "cold_114k_full40": 21402.6,
+   "cold_114k_ced": 44533.8
+  },
+  "pg67c_tps": {
+   "c1_ctx0": 389.4,
+   "c1_ctx0_plain": 188.1,
+   "c1_16k": 365.0,
+   "c1_16k_plain": 185.6,
+   "five_class_mean": 498.9,
+   "code": 555.6,
+   "c8_ctx0_16k": [
+    1267,
+    1272
+   ],
+   "c32_ctx0_16k": [
+    2405,
+    2407
+   ],
+   "cold_114k": 39500
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
