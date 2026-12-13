@@ -1,0 +1,86 @@
+{
+ "job": "20261213-20-procyon-p3b-hot-fast-build",
+ "exit_code": 1,
+ "metrics": {
+  "runner_rc": 1,
+  "unit_rcs": null,
+  "final_rc": null,
+  "prior_p5a": {
+   "runner_rc": 1,
+   "final_rc": 1
+  },
+  "build": {
+   "stage": "A",
+   "passed": false,
+   "file": "csrc/kernels/ds41_hot_decode_p3.cuh",
+   "line": 705,
+   "column": 6,
+   "included_from": "csrc/tests/test_hot_decode_p3.cpp:1111",
+   "error": "dereferencing type-punned pointer will break strict-aliasing rules [-Werror=strict-aliasing]"
+  },
+  "ptxas": {
+   "sm_103a": {
+    "sorted": {
+     "registers": 64,
+     "smem_bytes": 8208,
+     "spill_store_bytes": 0,
+     "spill_load_bytes": 0
+    },
+    "sorted_v2": {
+     "registers": 48,
+     "smem_bytes": 7984,
+     "spill_store_bytes": 0,
+     "spill_load_bytes": 0
+    }
+   },
+   "sm_120a": {
+    "sorted": {
+     "registers": 71,
+     "smem_bytes": 8208,
+     "spill_store_bytes": 0,
+     "spill_load_bytes": 0
+    },
+    "sorted_v2": {
+     "registers": 48,
+     "smem_bytes": 7984,
+     "spill_store_bytes": 0,
+     "spill_load_bytes": 0
+    }
+   }
+  },
+  "inference_ran": false,
+  "c1_ctx0_greedy_median_tps": null,
+  "c1_ctx0_t1_median_tps": null,
+  "c1_16k_median_tps": null,
+  "five_class_t1_mean_tps": null,
+  "c8_eager_three_seed_median_tps": null,
+  "c8_dspark_three_seed_median_tps": null,
+  "c32_eager_three_seed_median_tps": null,
+  "c32_dspark_three_seed_median_tps": null,
+  "cold_114k_prefill_tps": null,
+  "prefill_buckets": null,
+  "drafter_vs_eager_by_case": null,
+  "goldens": null,
+  "needles": null,
+  "stock_kl": null,
+  "perplexity": null,
+  "bd": null,
+  "rel_l2": null,
+  "cos": null,
+  "pg67c_reference_tps": {
+   "c1_ctx0_plain": 188.1,
+   "c1_ctx0_published": 389.4,
+   "c1_16k_plain": 185.6,
+   "c1_16k_published": 365,
+   "five_class_mean": 498.9,
+   "code": 555.6,
+   "c8_ctx0_aggregate": 1267,
+   "c8_16k_aggregate": 1272,
+   "c32_ctx0_aggregate": 2405,
+   "c32_16k_aggregate": 2407,
+   "cold_114k_prefill_approx": 39500
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
