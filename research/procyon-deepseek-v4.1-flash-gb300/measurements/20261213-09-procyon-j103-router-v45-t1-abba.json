@@ -1,0 +1,278 @@
+{
+ "job": "20261213-09-procyon-j103-router-v45-t1-abba",
+ "exit_code": 0,
+ "metrics": {
+  "final_rc": 0,
+  "unit_suites": 57,
+  "unit_rc_all_zero": true,
+  "ptxas_rc": 0,
+  "kernel_families": 26,
+  "spills": 0,
+  "l0_m3p_rc": [
+   0,
+   0
+  ],
+  "vllm_ref_rc": 0,
+  "eng_l1_rc": 0,
+  "verify_ab_rc": 0,
+  "eng_l40_rc": 0,
+  "needle_rc": 0,
+  "gold_rc": 0,
+  "rust_workspace_pass": true,
+  "rust_ffi_build_pass": true,
+  "elastic_wd_aborts": 2,
+  "second_abort": {
+   "layer": 20,
+   "expert": 254
+  },
+  "router_gate": "KEEP_V4",
+  "router_check_pass": true,
+  "headline_config": {
+   "rtr4": 1,
+   "rtr45": 1,
+   "rtr45_peer": 0,
+   "hot45": 0,
+   "dspark": 0
+  },
+  "post_gate_v4_only_headline": null,
+  "router_t1": {
+   "v4_build_us": 14.5,
+   "v45_us": 8.9,
+   "speedup": 1.62,
+   "id_diff": 0,
+   "ctrl_diff": 0,
+   "cos": 1.0
+  },
+  "router_abba": {
+   "ctx0": {
+    "aa_start_end_pct": [
+     -0.12,
+     0.14
+    ],
+    "peer0": {
+     "v4_ms": 6.395,
+     "v45_ms": 6.419,
+     "delta_ms": 0.024,
+     "delta_pct": 0.37
+    },
+    "peer1": {
+     "v4_ms": 6.388,
+     "v45_ms": 6.415,
+     "delta_ms": 0.027,
+     "delta_pct": 0.42
+    }
+   },
+   "ctx16k": {
+    "aa_start_end_pct": [
+     0.04,
+     0.04
+    ],
+    "peer0": {
+     "v4_ms": 6.247,
+     "v45_ms": 6.213,
+     "delta_ms": -0.034,
+     "delta_pct": -0.54
+    },
+    "peer1": {
+     "v4_ms": 6.246,
+     "v45_ms": 6.23,
+     "delta_ms": -0.015,
+     "delta_pct": -0.25
+    }
+   }
+  },
+  "router_parity": {
+   "peer0": {
+    "matched": 16,
+    "tokens": 16,
+    "max_rel": 0,
+    "nans": 0
+   },
+   "peer1": {
+    "matched": 16,
+    "tokens": 16,
+    "max_rel": 0,
+    "nans": 0
+   }
+  },
+  "c1_ctx0_greedy_tok_s": 198.74,
+  "c1_ctx0_med_ms": 5.03,
+  "c1_ctx0_t1_tok_s": null,
+  "c1_ctx16k_tok_s": 175.2,
+  "c1_ctx16k_med_ms": 5.71,
+  "five_class_mean_tok_s": null,
+  "c8_eager_ctx0_tok_s": 726.2,
+  "c8_eager_ctx16k_tok_s": 621.7,
+  "c32_eager_ctx0_tok_s": 1465.1,
+  "c32_eager_ctx16k_tok_s": 1315.8,
+  "dspark_three_seed_median_tok_s": {
+   "c8_ctx0": null,
+   "c8_ctx16k": null,
+   "c32_ctx0": null,
+   "c32_ctx16k": null
+  },
+  "cold_114k_prefill_tok_s": null,
+  "prefill_16k_peak_tok_s": 8874.2,
+  "lossless_kv_mtok": 37.43,
+  "t1_hot_sample_gb": 4.32,
+  "t1_hot_sample_ms": 1.44,
+  "c32_ctx0_profile_ms": {
+   "hot": 16.23,
+   "total": 28.33
+  },
+  "goldens": {
+   "total": 10,
+   "first_token": 10,
+   "full_match": 5,
+   "paris_cold_prefix": 38,
+   "paris_warm_prefix": 45,
+   "paris_length": 64
+  },
+  "needles": {
+   "strict_required": 7,
+   "required_total": 7,
+   "strict_all": 8,
+   "total": 8
+  },
+  "quality_diagnostics": {
+   "l1_rel_l2": 0.0007799,
+   "l1_cos": 0.9999997,
+   "l00_router_b1_vs_s1_bd": 384,
+   "lm_head_t1_kl": 0.018766,
+   "stock_end_to_end_kl": null,
+   "stock_perplexity": null,
+   "c8_mode1_seq0": {
+    "rel_l2": 0.1247,
+    "greedy_match": 4,
+    "steps": 4
+   },
+   "c8_mode1_seq3": {
+    "pf_id": 126664,
+    "ref_id": 396,
+    "greedy_match": 0,
+    "steps": 4,
+    "free_cos": 0.3942028,
+    "teacher_forced_cos": 0.9981952
+   },
+   "c8_decode_only": {
+    "seq0_match": 4,
+    "seq3_match": 4,
+    "steps": 4
+   }
+  },
+  "cases": 16,
+  "case_tok_s_columns": [
+   "eager",
+   "drafter"
+  ],
+  "case_tok_s": {
+   "factual_paris_cold": [
+    194.77,
+    null
+   ],
+   "factual_paris_warm": [
+    195.41,
+    null
+   ],
+   "c1_ctx0": [
+    198.74,
+    null
+   ],
+   "c1_ctx16k": [
+    175.2,
+    null
+   ],
+   "code_lis": [
+    200.23,
+    null
+   ],
+   "profile_c1_warm": [
+    92.64,
+    null
+   ],
+   "profile_c1_3k": [
+    86.88,
+    null
+   ],
+   "profile_c1_16k": [
+    85.43,
+    null
+   ],
+   "d1800_diverse": [
+    177.68,
+    null
+   ],
+   "d4000_diverse": [
+    182.43,
+    null
+   ],
+   "d1800_chat": [
+    180.17,
+    null
+   ],
+   "d4000_chat": [
+    180.9,
+    null
+   ],
+   "d8000_chat": [
+    174.48,
+    null
+   ],
+   "d1800_thinking": [
+    183.07,
+    null
+   ],
+   "d8000_longgen": [
+    182.37,
+    null
+   ],
+   "d16k_longgen": [
+    178.35,
+    null
+   ]
+  },
+  "prior_j102": {
+   "c1_ctx0_tok_s": 187.31,
+   "c1_ctx0_ms": 5.34,
+   "c1_ctx16k_tok_s": 167.18,
+   "c1_ctx16k_ms": 5.98,
+   "c8_ctx0_tok_s": 724.4,
+   "c8_ctx16k_tok_s": 618.0,
+   "c32_ctx0_tok_s": 1506.1,
+   "c32_ctx16k_tok_s": 1338.0,
+   "prefill_16k_peak_tok_s": 8881.2,
+   "lossless_kv_mtok": 37.43,
+   "golden_first": 10,
+   "golden_full": 7,
+   "golden_total": 10,
+   "strict_required": 7,
+   "strict_all": 8,
+   "t1_hot_sample_ms": 1.72,
+   "c32_ctx0_profile_ms": {
+    "hot": 14.67,
+    "total": 26.85
+   }
+  },
+  "pg67c": {
+   "plain_ctx0": 188.1,
+   "plain_ctx16k": 185.6,
+   "published_ctx0": 389.4,
+   "published_ctx16k": 365.0,
+   "five_class": 498.9,
+   "code": 555.6,
+   "c8_ctx0": 1267,
+   "c8_ctx16k": 1272,
+   "c32_ctx0": 2405,
+   "c32_ctx16k": 2407,
+   "cold_114k": 39500,
+   "lossless_kv_mtok": 11.8
+  },
+  "targets": {
+   "plain_step_ms": 5.0,
+   "cold_114k_tok_s": 55000
+  },
+  "excluded_mock_ctx0_tok_s": 885.4
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "partial"
+}
