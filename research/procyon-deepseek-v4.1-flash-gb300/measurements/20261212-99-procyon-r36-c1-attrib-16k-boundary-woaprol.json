@@ -1,0 +1,98 @@
+{
+ "job": "20261212-99-procyon-r36-c1-attrib-16k-boundary-woaprol",
+ "exit_code": 2,
+ "metrics": {
+  "build": {
+   "stage": "A",
+   "nvcc_errors": 1,
+   "file": "csrc/kernels/ds41_engine_cuda.cu",
+   "line": 51156,
+   "host_caller": "procyon_engine_r36_bench_cold_l2_l0",
+   "device_callee": "procyon::tc5::tc5_f2bf(float)"
+  },
+  "runner_rc": 2,
+  "unit_rcs": null,
+  "FINAL_RC": null,
+  "gpu_gate": null,
+  "c1_ctx0_greedy_median_tok_s": null,
+  "c1_ctx0_t1_median_tok_s": null,
+  "c1_16k_greedy_median_tok_s": null,
+  "five_class_mean_tok_s": null,
+  "c8_eager_median_tok_s": {
+   "ctx0": null,
+   "ctx16k": null
+  },
+  "c8_dspark_three_seed_median_tok_s": {
+   "ctx0": null,
+   "ctx16k": null
+  },
+  "c32_eager_median_tok_s": {
+   "ctx0": null,
+   "ctx16k": null
+  },
+  "c32_dspark_three_seed_median_tok_s": {
+   "ctx0": null,
+   "ctx16k": null
+  },
+  "cold_114k_prefill_tok_s": {
+   "full40": null,
+   "ced": null
+  },
+  "prefill_buckets": null,
+  "drafter_vs_eager_by_case": null,
+  "goldens": null,
+  "needles": null,
+  "kl": null,
+  "perplexity": null,
+  "bd": null,
+  "rel_l2": null,
+  "cos": null,
+  "references": {
+   "job_97": {
+    "plain_c1_ctx0": {
+     "tok_s": 189.83,
+     "median_ms": 5.27
+    },
+    "plain_c1_16k": {
+     "tok_s": 165.63,
+     "median_ms": 6.04
+    },
+    "c8_eager_tok_s": {
+     "ctx0": 683.9,
+     "ctx16k": 607.2
+    },
+    "c32_eager_tok_s": {
+     "ctx0": 1505.8,
+     "ctx16k": 1311.4
+    },
+    "cold_114k_prefill_tok_s": {
+     "full40": 21402.6,
+     "ced": 44533.8
+    }
+   },
+   "pg67c_tok_s": {
+    "c1_plain": {
+     "ctx0": 188.1,
+     "ctx16k": 185.6
+    },
+    "c1_published": {
+     "ctx0": 389.4,
+     "ctx16k": 365
+    },
+    "five_class_mean": 498.9,
+    "code": 555.6,
+    "c8": {
+     "ctx0": 1267,
+     "ctx16k": 1272
+    },
+    "c32": {
+     "ctx0": 2405,
+     "ctx16k": 2407
+    },
+    "cold_114k_prefill_approx": 39500
+   }
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

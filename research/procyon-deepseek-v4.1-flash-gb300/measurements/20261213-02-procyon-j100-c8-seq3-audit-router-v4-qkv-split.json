@@ -1,0 +1,207 @@
+{
+ "job": "20261213-02-procyon-j100-c8-seq3-audit-router-v4-qkv-split",
+ "exit_code": 1,
+ "metrics": {
+  "unit_suites": 57,
+  "unit_rc_all": 0,
+  "ptxas_rc": 0,
+  "spills": 0,
+  "l0_m3p_rc": [
+   0,
+   0
+  ],
+  "vllm_ref_rc": 0,
+  "eng_l1_rc": 0,
+  "verify_ab_rc": 0,
+  "eng_l40_rc": 1,
+  "r36_attrib_rc": 0,
+  "final_rc": 1,
+  "summary_quality_5d_rc": 0,
+  "summary_pf_r6_ladder_rc": 0,
+  "c8_mode0": {
+   "steps": 4,
+   "baseline_matches_seq0_seq3": [
+    4,
+    4
+   ],
+   "poison_perm_matches_seq0_seq3": [
+    4,
+    4
+   ],
+   "control_rel": 0,
+   "forced_evicts": 10,
+   "epoch": [
+    1,
+    11
+   ],
+   "pending": [
+    10,
+    6,
+    0
+   ],
+   "seq0": {
+    "matches": 0,
+    "pf": 1.365,
+    "rel": 1.247
+   },
+   "seq3": {
+    "matches": 0,
+    "pf": 0.9357,
+    "rel": 1.153
+   }
+  },
+  "c8_mode1": {
+   "steps": 4,
+   "seq0": {
+    "matches": 4,
+    "rel_l2": 0.1285
+   },
+   "seq3": {
+    "decode_only_matches": 4,
+    "prefill_token": 270,
+    "reference_token": 396,
+    "gap": 0.333,
+    "free_matches": 0,
+    "free_cos": 0.7417664,
+    "free_rel": 0.6773,
+    "teacher_forced_cos": 0.9985742,
+    "teacher_forced_rel": 0.05523,
+    "l0_qkv_bd_vs_single": 0,
+    "l0_mla_bd_vs_single": 1086,
+    "l0_mla_rel_vs_single": 0.000231
+   }
+  },
+  "router_abba_ms": {
+   "ctx0": {
+    "v4": 5.805,
+    "v5": 6.08,
+    "aa_start": 0.006,
+    "aa_end": -0.004
+   },
+   "ctx16k": {
+    "v4": 6.506,
+    "v5": 6.564,
+    "aa_start": -0.002,
+    "aa_end": 0.008
+   }
+  },
+  "boundary": {
+   "split_positions": [
+    16383,
+    16384
+   ],
+   "qkv_ms": [
+    1.306,
+    1.296
+   ],
+   "comp_ms": [
+    0.136,
+    0.05
+   ],
+   "idx_tk_ms": [
+    0.264,
+    0.32
+   ],
+   "mla_ms": [
+    0.785,
+    0.785
+   ],
+   "five_rep_median_ms": {
+    "16384": 6.472,
+    "16385": 6.671,
+    "16386": 6.516
+   },
+   "positions_same_ctas": [
+    16385,
+    16386
+   ],
+   "active_ctas": 516,
+   "early_ret_ctas": 60
+  },
+  "paris_fixed_res_det": {
+   "exact": 64,
+   "total": 64
+  },
+  "lm8_vs_bf16": {
+   "steps": 16,
+   "max_kl": 0.002468,
+   "top1": 16,
+   "top5": 16,
+   "nans": 0
+  },
+  "live_tok_s": {
+   "c1_ctx0_greedy_median": null,
+   "c1_ctx0_t1_median": null,
+   "c1_ctx16k_median": null,
+   "five_class_mean": null,
+   "c8_eager_ctx0": null,
+   "c8_eager_ctx16k": null,
+   "c8_dspark_three_seed_median_ctx0": null,
+   "c8_dspark_three_seed_median_ctx16k": null,
+   "c32_eager_ctx0": null,
+   "c32_eager_ctx16k": null,
+   "c32_dspark_three_seed_median_ctx0": null,
+   "c32_dspark_three_seed_median_ctx16k": null,
+   "cold_114k_prefill": null
+  },
+  "dspark": 0,
+  "drafter_vs_eager_per_case": [],
+  "prefill_chunks": null,
+  "goldens": null,
+  "needles": null,
+  "mock_only": {
+   "c1_ctx0_tok_s": 885.5,
+   "c1_ctx16k_tok_s": 884.6,
+   "needles_passed": 2,
+   "needles_total": 2
+  },
+  "prior_job_101": {
+   "eng_l40_rc": 0,
+   "final_rc": 0,
+   "runner_rc": 0,
+   "ctx0_aa_start_ms": 0.379,
+   "qkv_ms": [
+    1.102,
+    1.301
+   ],
+   "paris_matching_prefix": 42,
+   "lm8_max_kl": 0.002515,
+   "c1_ctx0_greedy": 190.04,
+   "c1_ctx16k": 167.15,
+   "c8_eager_ctx0_ctx16k": [
+    684.3,
+    606.4
+   ],
+   "c32_eager_ctx0_ctx16k": [
+    1493.5,
+    1311.6
+   ],
+   "goldens_first_token": 10,
+   "goldens_full_match": 4,
+   "goldens_total": 10,
+   "needles_required_passed": 7,
+   "needles_required_total": 7,
+   "needles_all_passed": 8,
+   "needles_total": 8
+  },
+  "pg67c_tok_s": {
+   "c1_ctx0_plain": 188.1,
+   "c1_ctx0": 389.4,
+   "c1_ctx16k_plain": 185.6,
+   "c1_ctx16k": 365.0,
+   "five_class": 498.9,
+   "code": 555.6,
+   "c8_ctx0_ctx16k": [
+    1267,
+    1272
+   ],
+   "c32_ctx0_ctx16k": [
+    2405,
+    2407
+   ],
+   "cold_114k": 39500
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
