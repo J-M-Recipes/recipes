@@ -1,0 +1,97 @@
+{
+ "job": "20261214-50-procyon-p6j-fused-topk-adapt-prefill-prof",
+ "exit_code": 2,
+ "metrics": {
+  "rust_workspace_rc": 0,
+  "ffi_rc": null,
+  "unit_rcs": null,
+  "cuda_error_count": 2,
+  "cuda_errors": [
+   {
+    "file": "csrc/kernels/ds41_engine_cuda.cu",
+    "line": 26946,
+    "undefined_identifier": "d_fr_rw"
+   },
+   {
+    "file": "csrc/kernels/ds41_engine_cuda.cu",
+    "line": 26973,
+    "undefined_identifier": "rm"
+   }
+  ],
+  "final_rc": null,
+  "runner_rc": 2,
+  "inference_reached": false,
+  "c1_ctx0_greedy_median_tps": null,
+  "c1_ctx0_t1_median_tps": null,
+  "c1_16k_greedy_median_tps": null,
+  "five_class_mean_tps": null,
+  "c8_eager_ctx0_16k_tps": null,
+  "c32_eager_ctx0_16k_tps": null,
+  "c8_dspark_three_seed_medians_ctx0_16k_tps": null,
+  "c32_dspark_three_seed_medians_ctx0_16k_tps": null,
+  "cold_114k_prefill_tps": null,
+  "prefill_buckets": null,
+  "drafter_vs_eager_by_case": null,
+  "model_goldens": null,
+  "strict_needles": null,
+  "bd": null,
+  "rel_l2": null,
+  "cos": null,
+  "stock_kl": null,
+  "perplexity": null,
+  "job_49_reference": {
+   "rust_workspace_rc": 0,
+   "ffi_rc": 0,
+   "units_rc_zero": 62,
+   "final_rc": 1,
+   "runner_rc": 1,
+   "c1_ctx0_greedy_median_tps": 202.26,
+   "c1_16k_greedy_median_tps": 177.06,
+   "c8_eager_ctx0_16k_tps": [
+    805.9,
+    674.6
+   ],
+   "c32_eager_ctx0_16k_tps": [
+    1993.1,
+    1673.5
+   ],
+   "dspark_ran": false,
+   "cold_114k_prefill_tps": 45909.0,
+   "model_goldens": {
+    "exact": 4,
+    "first_token": 10,
+    "total": 10
+   },
+   "strict_needles": {
+    "required_passed": 7,
+    "required_total": 7,
+    "all_passed": 8,
+    "all_total": 8
+   }
+  },
+  "pg67c_reference_tps": {
+   "c1_plain_ctx0_16k": [
+    188.1,
+    185.6
+   ],
+   "c1_published_ctx0_16k": [
+    389.4,
+    365
+   ],
+   "five_class_mean": 498.9,
+   "code": 555.6,
+   "c8_ctx0_16k": [
+    1267,
+    1272
+   ],
+   "c32_ctx0_16k": [
+    2405,
+    2407
+   ],
+   "cold_114k_prefill_approx": 39500
+  },
+  "procyon_cold_114k_prefill_goal_tps": 55000
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
