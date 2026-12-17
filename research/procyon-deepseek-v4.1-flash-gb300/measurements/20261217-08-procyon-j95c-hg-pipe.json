@@ -1,0 +1,147 @@
+{
+ "job": "20261217-08-procyon-j95c-hg-pipe",
+ "exit_code": 0,
+ "metrics": {
+  "decision": "EARLY_KILL",
+  "passes_5pct_bar": false,
+  "infra_ok": true,
+  "overall_pass": true,
+  "failures": 0,
+  "final_rc": 0,
+  "runner_rc": 0,
+  "build_ok": true,
+  "register_spills_bytes": 0,
+  "j95_kernel_compilations": 48,
+  "early_kill_gain_ms": {
+   "ctx64": -0.21734,
+   "ctx16k": -0.08659
+  },
+  "stage1_hg_pipe_bench_step_gpu_ms": {
+   "ctx64_T6": {
+    "hg0_base": 8.8113,
+    "hg2": 8.71878,
+    "hg4": 9.02864,
+    "hg0_idxovl": 8.83376,
+    "hg2_idxovl": 8.73219,
+    "hg4_idxovl": 9.01763
+   },
+   "ctx16k_T6": {
+    "hg0_base": 9.68349,
+    "hg2": 9.53386,
+    "hg4": 9.77008,
+    "hg0_idxovl": 9.63878,
+    "hg2_idxovl": 9.4624,
+    "hg4_idxovl": 9.70758
+   },
+   "ctx64_T1": {
+    "hg0": 5.82285,
+    "hg4": 5.82851
+   },
+   "ctx16k_T1": {
+    "hg0": 6.11312,
+    "hg4": 6.10995
+   },
+   "quality_per_cell": "top1_match_6=6, mean_kl=0, aa_mean_kl=0, max_bit_diff=0 for all 16 cells"
+  },
+  "hg2_vs_hg0_delta_ms_est": {
+   "ctx64": -0.09252,
+   "ctx16k": -0.14963,
+   "ctx64_idxovl": -0.10157,
+   "ctx16k_idxovl": -0.17638
+  },
+  "hg4_vs_hg0_delta_ms_est": {
+   "ctx64": 0.21734,
+   "ctx16k": 0.08659,
+   "ctx64_idxovl": 0.18387,
+   "ctx16k_idxovl": 0.0688
+  },
+  "forced_prefix_kl_parallax0": {
+   "positions_scored": 160,
+   "AA1_hg_pipe0": {
+    "mean_kl": 0.00826866144,
+    "max_kl": 0.200868368,
+    "ppl_ref": 3.20676955,
+    "ppl_serve": 3.14589525,
+    "ppl_rel_diff": 0.018983061,
+    "top1_agree": 0.95625,
+    "all_finite": true,
+    "rollback_max_kl": 0.276036208,
+    "rollback_w6_max_kl": 0.276036208,
+    "rollback_w4_max_kl": 0.226893176,
+    "rollback_vs_prefill_max_kl": 0.279464682,
+    "rollback_all_match": false
+   },
+   "AB_B_hg_pipe4": {
+    "mean_kl": 0.00828473814,
+    "max_kl": 0.200868368,
+    "ppl_ref": 3.20676955,
+    "ppl_serve": 3.14603725,
+    "ppl_rel_diff": 0.0189387805,
+    "top1_agree": 0.95625,
+    "all_finite": true,
+    "rollback_max_kl": 0.653951706,
+    "rollback_w6_max_kl": 0.653951706,
+    "rollback_w4_max_kl": 0.227474404,
+    "rollback_vs_prefill_max_kl": 0.231321548,
+    "rollback_all_match": true
+   }
+  },
+  "diagnostic_40l_case_default": {
+   "prompt_tokens": 128,
+   "decode_tokens": 32,
+   "prefill_ms": 52.58,
+   "prefill_toks": 2434.6,
+   "decode_med_ms": 5.55,
+   "decode_toks": 180.21,
+   "decode_min_ms": 5.21,
+   "decode_p95_ms": 5.78,
+   "note": "single case, hg_pipe=0, dspark=0, no temperature recorded; not a bar instrument"
+  },
+  "bar_instruments": {
+   "C1_ctx0_greedy_median": null,
+   "C1_ctx0_T1_median": null,
+   "C1_ctx16k_T1_median": null,
+   "five_class_T1_mean": null,
+   "C8_eager_3seed_medians": null,
+   "C8_dspark_3seed_medians": null,
+   "C32_eager_3seed_medians": null,
+   "C32_dspark_3seed_medians": null,
+   "cold_114k_prefill_toks": null,
+   "note": "stage 2 skipped by stage-1 early kill; no 9-bucket chunk lines, no drafter-vs-eager cases"
+  },
+  "served_goldens": null,
+  "needles": null,
+  "pg67c_1214_bar": {
+   "C1_ctx0_T1": 485.63,
+   "C1_ctx16k_T1": 460.28,
+   "five_class_T1": 525.64,
+   "C8_ctx0_ctx16k": [
+    1180.4,
+    1093.0
+   ],
+   "C32_ctx0_ctx16k": [
+    2302.1,
+    1899.6
+   ],
+   "cold_114k_prefill_toks": 43319.1
+  },
+  "unit_suites": {
+   "rust_workspace": "14/28/8/1/40 passed, 0 failed",
+   "cuda_units": "all printed PASS (M1/M2/M2C/safetensors, M3, engine ABI, MLA-V4 64H, exact_tri_ced, r4, r6, r10, peer4, layer0, dual-MoE, dspark_fast, mla_v3, tc5_dense_swapab, epilogue_fuse, watchdog)",
+   "separate_unit_rcs_printed": false,
+   "vllm_refs": "PASS"
+  },
+  "lane_memory_mib_before_after": {
+   "GB300": [
+    0,
+    0
+   ],
+   "RTX_PRO_6000": [
+    10,
+    10
+   ]
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "pass"
+}

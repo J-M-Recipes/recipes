@@ -1,0 +1,110 @@
+{
+ "job": "20261215-80-procyon-p7d-mxfp8-gemv-v3-t6",
+ "exit_code": 2,
+ "metrics": {
+  "rust_workspace_rc": 0,
+  "cpp_unit_rcs": null,
+  "ptxas_rc": null,
+  "final_rc": null,
+  "cuda_compile_errors": 4,
+  "cuda_header": "csrc/kernels/ds41_mxfp8_gemv_v2.cuh",
+  "redefinitions": [
+   {
+    "symbol": "gmv3_unpack_w32_e4m3_to_h2",
+    "line": 347,
+    "previous_line": 220
+   },
+   {
+    "symbol": "gmv3_pack_x32_e4m3_to_u4_h2",
+    "line": 380,
+    "previous_line": 253
+   },
+   {
+    "symbol": "gmv3_dot32_h2_u4",
+    "line": 400,
+    "previous_line": 273
+   }
+  ],
+  "undefined_identifier": {
+   "symbol": "k_mxfp8_gemv_v3_grouped_woa_quant_bf16_t6",
+   "line": 2527
+  },
+  "t6_gate_targets": {
+   "expected_kernel_entries_min": 7,
+   "swapab_speedup_min": 1.03
+  },
+  "t6_selected_mask": null,
+  "c1_ctx0_greedy_median": null,
+  "c1_t1_median": null,
+  "c1_eager": null,
+  "five_class_mean": null,
+  "code": null,
+  "c8_eager": null,
+  "c8_dspark_three_seed_median": null,
+  "c32_eager": null,
+  "c32_dspark_three_seed_median": null,
+  "cold_114k_prefill": null,
+  "drafter_vs_eager_by_case": null,
+  "model_goldens": null,
+  "needles": null,
+  "bd": null,
+  "rel_l2": null,
+  "cos": null,
+  "prior_j179": {
+   "unit_suites_passed": 65,
+   "unit_suites_total": 65,
+   "final_rc": 0,
+   "tok_s_ctx0_16k": {
+    "c1_t1_median": [
+     332.14,
+     274.08
+    ],
+    "c1_eager": [
+     182.06,
+     170.55
+    ],
+    "c8_eager": [
+     836.1,
+     723.9
+    ],
+    "c8_dspark_three_seed_median": [
+     883.9,
+     812.3
+    ],
+    "c32_eager": [
+     1997.8,
+     1805.0
+    ],
+    "c32_dspark_three_seed_median": null
+   },
+   "five_class_mean_tok_s": 362.29,
+   "code_tok_s": 322.09,
+   "cold_114k_prefill_tok_s": 48079.8
+  },
+  "pg67c": {
+   "tok_s_ctx0_16k": {
+    "c1": [
+     389.4,
+     365.0
+    ],
+    "c1_eager": [
+     188.1,
+     185.6
+    ],
+    "c8": [
+     1267,
+     1272
+    ],
+    "c32": [
+     2405,
+     2407
+    ]
+   },
+   "five_class_mean_tok_s": 498.9,
+   "code_tok_s": 555.6,
+   "cold_114k_prefill_approx_tok_s": 39500
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

@@ -1,0 +1,94 @@
+{
+ "job": "20261216-86-pg67c-on-1214-calibration",
+ "exit_code": null,
+ "metrics": {
+  "pg67c_1214": {
+   "c1_ctx0": 485.63,
+   "c1_ctx16k": 460.28,
+   "five_class_mean": 525.64,
+   "prose": 407.5,
+   "structured": 479.0,
+   "code": 459.1,
+   "shell": 527.7,
+   "itl_p50_ms": [
+    6.91,
+    7.02
+   ],
+   "distinct_c1": [
+    321.3,
+    325.1
+   ],
+   "distinct_c8": [
+    1180.4,
+    1093.0
+   ],
+   "distinct_c32": [
+    2302.1,
+    1899.6
+   ],
+   "prefill_114k_tok_s": 43319.1,
+   "prefill_ttft_ms": 2640.28,
+   "run1_distinct_c1": [
+    302.4,
+    313.1
+   ],
+   "run1_distinct_c8": [
+    1164.2,
+    1083.5
+   ],
+   "run1_distinct_c32": [
+    2323.0,
+    1918.2
+   ]
+  },
+  "procyon_j84_best_arm": {
+   "c1_ctx0": 326.09,
+   "c1_ctx16k": 306.29,
+   "five_class_mean": 352.5,
+   "distinct_c1": [
+    208.0,
+    213.0
+   ],
+   "distinct_c8": [
+    735.4,
+    642.0
+   ],
+   "distinct_c32": [
+    1608.6,
+    1287.2
+   ],
+   "prefill_j87": 48565.1
+  },
+  "ratio_procyon_over_pg67c_1214_est": {
+   "c1_ctx0": 0.67,
+   "c1_ctx16k": 0.67,
+   "five_class": 0.67,
+   "distinct_c8": [
+    0.62,
+    0.59
+   ],
+   "distinct_c32": [
+    0.7,
+    0.68
+   ],
+   "prefill": 1.12
+  },
+  "new_bar_1p25x_est": {
+   "c1_ctx0": 607.0,
+   "c1_ctx16k": 575.4,
+   "five_class": 657.1,
+   "c8": [
+    1475.5,
+    1366.3
+   ],
+   "c32": [
+    2877.6,
+    2374.5
+   ],
+   "prefill": 54149
+  }
+ },
+ "note": "Pg67c (vLLM) reference run by Milo in Procyon's harness on the 1214 weights. See reports/ and POSTMORTEM.md.",
+ "verdict": "calibration complete; Pg67c on 1214 same-harness: C1 485.63/460.28, 5-class 525.64, distinct C8 1180.4/1093.0, C32 2302.1/1899.6, prefill 43319.1; Procyon J84 ~0.67x single-user",
+ "status": "pass"
+}

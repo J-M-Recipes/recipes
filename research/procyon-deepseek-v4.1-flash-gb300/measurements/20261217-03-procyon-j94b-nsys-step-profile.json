@@ -1,0 +1,132 @@
+{
+ "job": "20261217-03-procyon-j94b-nsys-step-profile",
+ "exit_code": 21,
+ "metrics": {
+  "failed_stage": 2,
+  "final_rc": 21,
+  "build_ok": true,
+  "nsys_smoke_ok": true,
+  "client_all_ok": true,
+  "live_reports": 0,
+  "skip_cycles": 12,
+  "requested_capture_cycles_per_context": 60,
+  "capture": {
+   "ctx0": {
+    "start_rc": 0,
+    "console_cycles": 60,
+    "stop_captured_cycles": 0,
+    "prompt_tokens": 85,
+    "decode_cycles": 183,
+    "committed_tokens": 511,
+    "eager_cycles": 0
+   },
+   "ctx16k": {
+    "start_rc": 0,
+    "console_cycles": 60,
+    "stop_captured_cycles": 0,
+    "prompt_tokens": 16466,
+    "decode_cycles": 161,
+    "committed_tokens": 511,
+    "eager_cycles": 0
+   }
+  },
+  "units": {
+   "rust_suite_pass_counts": [
+    14,
+    28,
+    8,
+    1,
+    40
+   ],
+   "rust_failed": 0,
+   "encoding_goldens_passed": 6,
+   "gpu_units_passed": true,
+   "separate_unit_exit_rcs": null,
+   "watchdog_deliberate_kill": {
+    "pre_rc": 0,
+    "kill_rc": 0,
+    "post_rc": -99
+   }
+  },
+  "live_elastic_watchdog": {
+   "layer": 21,
+   "wd_aborts": 1
+  },
+  "quality": {
+   "lm_head_t1_vs_t6_row0_bd": 0,
+   "lm_head_row0_elements": 129280,
+   "reference_logits_rel_l2": 5.44e-06,
+   "reference_logits_cos": 1.0,
+   "served_goldens": null,
+   "needles": null,
+   "output_quality_verified": false
+  },
+  "bar_tok_s": {
+   "c1_ctx0_greedy_median": null,
+   "c1_ctx0_t1_median": null,
+   "c1_ctx16k_t1_median": null,
+   "five_class_t1_mean": null,
+   "c8_eager_three_seed_median": {
+    "ctx0": null,
+    "ctx16k": null
+   },
+   "c8_dspark_three_seed_median": {
+    "ctx0": null,
+    "ctx16k": null
+   },
+   "c32_eager_three_seed_median": {
+    "ctx0": null,
+    "ctx16k": null
+   },
+   "c32_dspark_three_seed_median": {
+    "ctx0": null,
+    "ctx16k": null
+   },
+   "cold_114k_prefill": null
+  },
+  "drafter_vs_eager": null,
+  "prefill_bucket_deltas": null,
+  "diagnostic_unprofiled_c1_dspark": {
+   "temperature": null,
+   "repeats_per_context": 3,
+   "ctx0": {
+    "median_tok_s_est": 336.22,
+    "ratio_to_pg67c_est": 0.692,
+    "median_itl_p50_ms_est": 9.852,
+    "itl_ratio_to_pg67c_est": 1.426
+   },
+   "ctx16k": {
+    "median_tok_s_est": 316.79,
+    "ratio_to_pg67c_est": 0.688,
+    "median_itl_p50_ms_est": 10.595,
+    "itl_ratio_to_pg67c_est": 1.509
+   }
+  },
+  "pg67c_1214": {
+   "c1_t1_median_tok_s": {
+    "ctx0": 485.63,
+    "ctx16k": 460.28
+   },
+   "five_class_t1_mean_tok_s": 525.64,
+   "distinct_c8_tok_s": {
+    "ctx0": 1180.4,
+    "ctx16k": 1093.0
+   },
+   "distinct_c32_tok_s": {
+    "ctx0": 2302.1,
+    "ctx16k": 1899.6
+   },
+   "cold_114k_prefill_tok_s": 43319.1,
+   "itl_p50_ms": {
+    "ctx0": 6.91,
+    "ctx16k": 7.02
+   },
+   "concurrent_kernel_ms_per_cycle": {
+    "ctx0": 2.96,
+    "ctx16k": 3.12
+   }
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}

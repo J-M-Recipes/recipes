@@ -1,0 +1,96 @@
+{
+ "job": "20261216-99-procyon-j93-swapab-v3-dense",
+ "exit_code": 2,
+ "metrics": {
+  "failed_stage": 0,
+  "stage_rc": 2,
+  "final_rc": 2,
+  "runner_rc": 2,
+  "overall_pass": false,
+  "previous_j92_final_rc": 0,
+  "cuda_compile": {
+   "file": "csrc/kernels/ds41_engine_cuda.cu",
+   "error_line": 38517,
+   "error": "too many arguments in function call",
+   "argument": "eng->swapab_v3_mask",
+   "warning_line": 29827,
+   "warning": "#114-D: log_graph_capture_provenance was referenced but not defined",
+   "PROCYON_HAS_CUBLASLT_BI": 0
+  },
+  "dry_run": {
+   "AA1": {
+    "swapab_v3": 0,
+    "router_v46": 0,
+    "hybrid_lt_dense": 0,
+    "mla_opt_splits": 0
+   },
+   "AB_B": {
+    "swapab_v3": 13,
+    "router_v46": 0,
+    "hybrid_lt_dense": 0,
+    "mla_opt_splits": 0
+   }
+  },
+  "gpu_memory_mib_before_after": {
+   "gb300": [
+    0,
+    0
+   ],
+   "rtx": [
+    10,
+    10
+   ]
+  },
+  "rust_workspace": {
+   "pass": true,
+   "rc": null,
+   "passed": {
+    "cli": 13,
+    "core": 28,
+    "ffi": 8,
+    "loader": 1,
+    "sched": 40
+   },
+   "failed": 0,
+   "encoding_goldens_passed": 6
+  },
+  "gpu_unit_rcs": null,
+  "gpu_stage_reached": false,
+  "served_goldens": null,
+  "needles": null,
+  "kl": null,
+  "perplexity": null,
+  "bd": null,
+  "rel_l2": null,
+  "cos": null,
+  "c1_ctx0_greedy_median": null,
+  "c1_ctx0_t1_median": null,
+  "c1_16k_t1_median": null,
+  "five_class_t1_mean": null,
+  "c8_eager_three_seed_medians": null,
+  "c8_dspark_three_seed_medians": null,
+  "c32_eager_three_seed_medians": null,
+  "c32_dspark_three_seed_medians": null,
+  "cold_114k_prefill": null,
+  "prefill_buckets": null,
+  "drafter_vs_eager_by_case": null,
+  "ratios_vs_pg67c_1214": null,
+  "pg67c_1214_tok_s": {
+   "c1_ctx0_greedy_median": null,
+   "c1_ctx0_t1_median": 485.63,
+   "c1_16k_t1_median": 460.28,
+   "five_class_t1_mean": 525.64,
+   "distinct_c8_ctx0_16k": [
+    1180.4,
+    1093.0
+   ],
+   "distinct_c32_ctx0_16k": [
+    2302.1,
+    1899.6
+   ],
+   "cold_114k_prefill": 43319.1
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "fail"
+}
