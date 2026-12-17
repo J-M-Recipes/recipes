@@ -1,0 +1,276 @@
+{
+ "job": "20261216-93-procyon-j88-dspark-fast-markov",
+ "exit_code": 1,
+ "metrics": {
+  "final_rc": 1,
+  "job_decision": "FAIL",
+  "infra_ok": false,
+  "build_ok": true,
+  "unit_rc": {
+   "rust": null,
+   "cuda": null,
+   "dspark": null
+  },
+  "unit_pass": {
+   "rust": true,
+   "cuda": true,
+   "dspark": true
+  },
+  "rust_failures": 0,
+  "dspark_failures": 0,
+  "encoding_goldens": {
+   "passed": 6,
+   "total": 6
+  },
+  "all_cell_rc": 0,
+  "diagnostics": {
+   "exact_tri_ced_bd": 0,
+   "exact_tri_ced_rel_l2": 0.0,
+   "elastic_rel_l2": 0.003127,
+   "elastic_cos": 1.0
+  },
+  "iso_rollback": {
+   "failed_checks": 4,
+   "graph_fast_mkv": 0,
+   "accepted_drafts": 0,
+   "all_finite": true,
+   "all_greedy_match": true,
+   "kl_clean_vs_rb": {
+    "w6_even": 0.012425114,
+    "w6_odd": 0.0220723593,
+    "w4_even": 0.0400319484,
+    "w4_odd": 0.00811571327
+   },
+   "max_abs_logit_diff": 1.70839956,
+   "ring_max_abs_diff": 0.152874291
+  },
+  "forced_prefix": {
+   "parallax": 0,
+   "fast_mkv": 1,
+   "positions_scored": 160,
+   "all_finite": true,
+   "mean_kl": 0.00826866144,
+   "max_kl": 0.200868368,
+   "ppl_ref": 3.20676955,
+   "ppl_serve": 3.14589525,
+   "top1_agree": 0.95625,
+   "json_top1_agree": 0.875,
+   "rollback_all_match": true,
+   "rollback_w6_depth_0_max_kl": 0.653951706,
+   "rollback_w4_depth_2_max_kl": 0.227474404
+  },
+  "live_quality_each": {
+   "arms": [
+    "AA1",
+    "AB_B"
+   ],
+   "smoke_passed": 11,
+   "smoke_total": 11,
+   "gauntlet_passed": 12,
+   "gauntlet_total": 12,
+   "cold_needle_pass": {
+    "64k": true,
+    "114k": true,
+    "128k": true
+   },
+   "cache_hit_tokens": 0
+  },
+  "arm_order": [
+   "AA1",
+   "AA2",
+   "AB_A",
+   "AB_B",
+   "BA_B",
+   "BA_A"
+  ],
+  "fp32_math": 1,
+  "fast_mkv": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "temperature": 1.0,
+  "c1_ctx0_greedy_median_tok_s": null,
+  "c1_ctx0_t1_median_tok_s": [
+   328.8,
+   318.13,
+   304.34,
+   335.91,
+   358.96,
+   321.92
+  ],
+  "c1_ctx16k_t1_median_tok_s": [
+   294.03,
+   287.17,
+   297.6,
+   299.36,
+   306.73,
+   297.31
+  ],
+  "five_class_mean_tok_s": [
+   363.22,
+   369.55,
+   366.14,
+   385.95,
+   363.9,
+   374.44
+  ],
+  "code_mean_tok_s": [
+   328.7,
+   359.0,
+   340.6,
+   352.9,
+   334.2,
+   349.6
+  ],
+  "distinct_c1_prompt_tokens": 12455,
+  "distinct_c1_tok_s": [
+   204.7,
+   216.4,
+   221.0,
+   209.9,
+   201.2,
+   218.6
+  ],
+  "distinct_c1_committed_tokens_each": 1023,
+  "distinct_c1_cycles": {
+   "AB_A": 443,
+   "AB_B": 462,
+   "BA_A": 448,
+   "BA_B": 483
+  },
+  "distinct_c8_prompt_tokens_mean": 12454,
+  "distinct_c8_single_agg_tok_s": {
+   "AA1": 613.3,
+   "AB_B": 607.3
+  },
+  "distinct_c8_eager_cycles": {
+   "AA1": 235,
+   "AB_B": 257
+  },
+  "distinct_c8_gain_pct": -0.98,
+  "three_seed_median_tok_s": {
+   "c8_eager": null,
+   "c8_dspark": null,
+   "c32_eager": null,
+   "c32_dspark": null
+  },
+  "drafter_vs_eager": null,
+  "cold_114k": {
+   "prompt_tokens": 114653,
+   "server_tok_s": {
+    "AA1": 50165.7,
+    "AB_B": 51574.0
+   },
+   "ttft_s": {
+    "AA1": 2.306,
+    "AB_B": 2.243
+   },
+   "goal_tok_s": 55000,
+   "nine_bucket_profile": null
+  },
+  "pg67c_tok_s": {
+   "c1_ctx0": 389.4,
+   "c1_ctx16k": 365.0,
+   "five_class": 498.9,
+   "code": 555.6,
+   "c8_ctx0": 1267,
+   "c8_ctx16k": 1272,
+   "c32_ctx0": 2405,
+   "c32_ctx16k": 2407,
+   "cold_114k": 39500
+  },
+  "balanced_gain_pct": {
+   "c1_ctx0": {
+    "gain": 3.0,
+    "ci95": [
+     -4.61,
+     11.3
+    ]
+   },
+   "c1_ctx16k": {
+    "gain": 3.51,
+    "ci95": [
+     -3.78,
+     12.19
+    ]
+   },
+   "five_class": {
+    "gain": 1.25,
+    "ci95": [
+     -2.68,
+     5.28
+    ],
+    "itl_p95_ms_a_b": [
+     15.661,
+     16.012
+    ],
+    "itl_p95_guard_pct": 2.0
+   },
+   "distinct_c1": {
+    "gain": -6.48,
+    "ci95": [
+     -29.18,
+     23.43
+    ],
+    "floor_pct": -1.0
+   }
+  },
+  "telemetry_a_b": {
+   "draft_kernels": [
+    161,
+    146
+   ],
+   "pooled_short_count_per_arm": 30,
+   "ctx0_runs_per_arm": 5,
+   "pooled_short_draft_ms": [
+    0.8966,
+    0.9701
+   ],
+   "ctx16k_draft_ms": [
+    0.9161,
+    1.0015
+   ],
+   "ctx16k_cycle_ms": [
+    10.5159,
+    10.6013
+   ],
+   "ctx16k_committed_per_cycle": [
+    3.0947,
+    3.2485
+   ],
+   "micro_draft_ms": [
+    0.841073,
+    0.92654
+   ],
+   "micro_tokens_matched": 5,
+   "micro_tokens_total": 5
+  },
+  "across_arm_means_tok_s_est": {
+   "j87": {
+    "ctx0": 320.4,
+    "ctx16k": 293.5,
+    "five_class": 358.4
+   },
+   "j88": {
+    "ctx0": 328.0,
+    "ctx16k": 297.0,
+    "five_class": 370.5
+   }
+  },
+  "prior": {
+   "j87_cold_114k_ttft_s": {
+    "AA1": 2.316,
+    "AB_B": 2.304
+   },
+   "j87_w4_max_kl": 0.892027686,
+   "j86_w6_max_kl": 0.653951706,
+   "j86_w4_max_kl": 0.227474404
+  }
+ },
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "status": "partial"
+}

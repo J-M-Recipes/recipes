@@ -1,0 +1,8 @@
+{
+ "job": "20261215-65-procyon-24h-plan-carbon-review",
+ "exit_code": 0,
+ "metrics": {},
+ "note": "Procyon job result as measured by Milo (own bench, not the publish-bar harness unless the metric says so). Diagnostic runs are not passes; see the day's notes.",
+ "verdict": "On its best clean run (J166, P6s), Procyon trails Pg67c on every decode axis: live C1 headline reaches 330.37 / 271.99 tok/s at ctx0/16K (0.85x / 0.75x Pg67c 389.4 / 365.0 est.) and 349.53 tok/s on 5-class T=1.0 (0.70x Pg67c 498.9 est.), before J168 regressed them to 309.79 / 261.63 and 323.77 tok/s. Gating DSpark off above C=8 lifted J168 in-process eager C32 to 2007.2 / 1753.2 tok/s (0.83x / 0.73x Pg67c 2405 / 2407 est.) and in-process greedy C8 DSpark medians to 1010.3 / 970.0 tok/s (0.80x / 0.76x Pg67c 1267 / 1272 est.), while J166 live distinct HTTP sits at 189.1 / 657.8 / 1045.6 / 1522.3 tok/s across C1/C8/C16/C32 ctx0 (0.58x-0.66x Pg67c HTTP est.). Cold 114K HTTP prefill is the sole axis ahead of Pg67c at 48,022.7 tok/s in J168 (1.22x Pg67c 39,500 est., 0.87x of the 55,000 goal), where 1.25x (49,375 tok/s est.) and 55,000 tok/s are readily reachable. Reaching 1.25x on single-user C1 (486.8 / 456.3 / 623.6 tok/s est.) is reachable on the current architecture only by cutting verify6 from 8.86 ms toward ~6.8 ms + recovering J54's 4.94 ms base step AND raising T=1.0 emit/cycle_ms via adaptive W=4 MTP + zero-draft-cost paged CopyDrafter, whereas 1.25x at C8-C32 (1583.8 / 3006.3 tok/s est.) is not reachable while DSpark is off above C=8 and 11.40 ms of RTX exposed_wait_ms plus a 22%-27% HTTP serving leak remain unhidden.",
+ "status": "pass"
+}
