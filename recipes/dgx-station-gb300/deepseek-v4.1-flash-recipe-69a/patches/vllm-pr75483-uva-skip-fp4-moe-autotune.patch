@@ -1,0 +1,519 @@
+diff --git a/vllm/model_executor/layers/fused_moe/experts/trtllm_lora_moe.py b/vllm/model_executor/layers/fused_moe/experts/trtllm_lora_moe.py
+index 69f21b2e34..e02fe54b47 100644
+--- a/vllm/model_executor/layers/fused_moe/experts/trtllm_lora_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/trtllm_lora_moe.py
+@@ -44,7 +44,10 @@ from vllm.model_executor.layers.fused_moe.experts.trtllm_mxfp4_moe import (
+ from vllm.model_executor.layers.fused_moe.topk_weight_and_reduce import (
+     TopKWeightAndReduceNoOP,
+ )
+-from vllm.model_executor.layers.fused_moe.utils import fi_moe_largest_bucket
++from vllm.model_executor.layers.fused_moe.utils import (
++    fi_moe_largest_bucket,
++    flashinfer_autotune_skip_for_host_weights,
++)
+ from vllm.model_executor.layers.quantization.utils.quant_utils import (
+     QuantKey,
+     kMxfp4Static,
+@@ -702,41 +705,42 @@ class TrtLlmMxfp4LoRAExperts(_TrtLlmLoRAExpertsBase, TrtLlmMxfp4ExpertsBase):
+         topk_ids, topk_weights = topk_ids_and_weights
+         # See TrtLlmBf16LoRAExperts.invoke_routed_moe for the return contract.
+         do_finalize = gemm1_lora_delta is None
+-        ret = trtllm_fp4_block_scale_routed_moe(
+-            topk_ids=(topk_ids.to(torch.int32), topk_weights),
+-            routing_bias=None,
+-            hidden_states=hidden_states,
+-            hidden_states_scale=None,
+-            gemm1_weights=w1,
+-            gemm1_weights_scale=self.w1_scale,
+-            # With a delta the bias is folded into it (prepare_gemm1_lora_delta).
+-            gemm1_bias=self.w1_bias if do_finalize else None,
+-            gemm1_alpha=self.gemm1_alpha,
+-            gemm1_beta=self.gemm1_beta,
+-            gemm1_clamp_limit=self.gemm1_clamp_limit,
+-            gemm2_weights=w2,
+-            gemm2_weights_scale=self.w2_scale,
+-            gemm2_bias=self.w2_bias,
+-            output1_scale_scalar=None,
+-            output1_scale_gate_scalar=None,
+-            output2_scale_scalar=None,
+-            num_experts=global_num_experts,
+-            top_k=self.topk,
+-            n_group=None,
+-            topk_group=None,
+-            intermediate_size=self.intermediate_size_per_partition,
+-            local_expert_offset=self.ep_rank * self.local_num_experts,
+-            local_num_experts=self.local_num_experts,
+-            routed_scaling_factor=None,
+-            # Routing is already done; Renormalize is a safe default.
+-            routing_method_type=RoutingMethodType.Renormalize,
+-            do_finalize=do_finalize,
+-            enable_pdl=True,
+-            activation_type=self._flashinfer_activation_type(
+-                self.moe_config.activation
+-            ),
+-            output=output if do_finalize else None,
+-            tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
+-            gemm1_lora_delta=gemm1_lora_delta,
+-        )
++        with flashinfer_autotune_skip_for_host_weights(w1, w2):
++            ret = trtllm_fp4_block_scale_routed_moe(
++                topk_ids=(topk_ids.to(torch.int32), topk_weights),
++                routing_bias=None,
++                hidden_states=hidden_states,
++                hidden_states_scale=None,
++                gemm1_weights=w1,
++                gemm1_weights_scale=self.w1_scale,
++                # With a delta the bias is folded into it (prepare_gemm1_lora_delta).
++                gemm1_bias=self.w1_bias if do_finalize else None,
++                gemm1_alpha=self.gemm1_alpha,
++                gemm1_beta=self.gemm1_beta,
++                gemm1_clamp_limit=self.gemm1_clamp_limit,
++                gemm2_weights=w2,
++                gemm2_weights_scale=self.w2_scale,
++                gemm2_bias=self.w2_bias,
++                output1_scale_scalar=None,
++                output1_scale_gate_scalar=None,
++                output2_scale_scalar=None,
++                num_experts=global_num_experts,
++                top_k=self.topk,
++                n_group=None,
++                topk_group=None,
++                intermediate_size=self.intermediate_size_per_partition,
++                local_expert_offset=self.ep_rank * self.local_num_experts,
++                local_num_experts=self.local_num_experts,
++                routed_scaling_factor=None,
++                # Routing is already done; Renormalize is a safe default.
++                routing_method_type=RoutingMethodType.Renormalize,
++                do_finalize=do_finalize,
++                enable_pdl=True,
++                activation_type=self._flashinfer_activation_type(
++                    self.moe_config.activation
++                ),
++                output=output if do_finalize else None,
++                tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
++                gemm1_lora_delta=gemm1_lora_delta,
++            )
+         return [output] if do_finalize else list(ret)
+diff --git a/vllm/model_executor/layers/fused_moe/experts/trtllm_mxfp4_moe.py b/vllm/model_executor/layers/fused_moe/experts/trtllm_mxfp4_moe.py
+index 3e664853f6..f5eddcd78c 100644
+--- a/vllm/model_executor/layers/fused_moe/experts/trtllm_mxfp4_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/trtllm_mxfp4_moe.py
+@@ -20,6 +20,7 @@ from vllm.model_executor.layers.fused_moe.topk_weight_and_reduce import (
+ )
+ from vllm.model_executor.layers.fused_moe.utils import (
+     fi_moe_largest_bucket,
++    flashinfer_autotune_skip_for_host_weights,
+ )
+ from vllm.model_executor.layers.quantization.utils.flashinfer_utils import (
+     activation_to_flashinfer_int,
+@@ -386,38 +387,39 @@ class TrtLlmMxfp4ExpertsMonolithic(
+                 device=hidden_states.device,
+             )
+ 
+-        flashinfer_output = trtllm_fp4_block_scale_moe(
+-            routing_logits=router_logits,
+-            routing_bias=e_score_correction_bias,
+-            hidden_states=x_quant,
+-            hidden_states_scale=x_scale,
+-            gemm1_weights=w1,
+-            gemm1_weights_scale=self.w1_scale,
+-            gemm1_bias=self.w1_bias,
+-            gemm1_alpha=self.gemm1_alpha,
+-            gemm1_beta=self.gemm1_beta,
+-            gemm1_clamp_limit=self.gemm1_clamp_limit,
+-            gemm2_weights=w2,
+-            gemm2_weights_scale=self.w2_scale,
+-            gemm2_bias=self.w2_bias,
+-            output1_scale_scalar=None,
+-            output1_scale_gate_scalar=None,
+-            output2_scale_scalar=None,
+-            num_experts=global_num_experts,
+-            top_k=self.topk,
+-            n_group=(num_expert_group or 0),
+-            topk_group=(topk_group or 0),
+-            intermediate_size=self.intermediate_size_per_partition,
+-            local_expert_offset=self.ep_rank * self.local_num_experts,
+-            local_num_experts=self.local_num_experts,
+-            routed_scaling_factor=routed_scaling_factor,
+-            routing_method_type=self.routing_method_type,
+-            do_finalize=not defer,
+-            activation_type=self._flashinfer_activation_type(activation),
+-            tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
+-            output=finalized_output,
+-            routing_replay_out=routing_replay_out,
+-        )
++        with flashinfer_autotune_skip_for_host_weights(w1, w2):
++            flashinfer_output = trtllm_fp4_block_scale_moe(
++                routing_logits=router_logits,
++                routing_bias=e_score_correction_bias,
++                hidden_states=x_quant,
++                hidden_states_scale=x_scale,
++                gemm1_weights=w1,
++                gemm1_weights_scale=self.w1_scale,
++                gemm1_bias=self.w1_bias,
++                gemm1_alpha=self.gemm1_alpha,
++                gemm1_beta=self.gemm1_beta,
++                gemm1_clamp_limit=self.gemm1_clamp_limit,
++                gemm2_weights=w2,
++                gemm2_weights_scale=self.w2_scale,
++                gemm2_bias=self.w2_bias,
++                output1_scale_scalar=None,
++                output1_scale_gate_scalar=None,
++                output2_scale_scalar=None,
++                num_experts=global_num_experts,
++                top_k=self.topk,
++                n_group=(num_expert_group or 0),
++                topk_group=(topk_group or 0),
++                intermediate_size=self.intermediate_size_per_partition,
++                local_expert_offset=self.ep_rank * self.local_num_experts,
++                local_num_experts=self.local_num_experts,
++                routed_scaling_factor=routed_scaling_factor,
++                routing_method_type=self.routing_method_type,
++                do_finalize=not defer,
++                activation_type=self._flashinfer_activation_type(activation),
++                tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
++                output=finalized_output,
++                routing_replay_out=routing_replay_out,
++            )
+         routed_output = convert_flashinfer_moe_output(
+             flashinfer_output,
+             do_finalize=not defer,
+@@ -526,40 +528,41 @@ class TrtLlmMxfp4ExpertsModularBase(TrtLlmMxfp4ExpertsBase, mk.FusedMoEExpertsMo
+         """Finalize into `output`, or stop after GEMM2 when it is None."""
+         from flashinfer import trtllm_fp4_block_scale_routed_moe
+ 
+-        flashinfer_output = trtllm_fp4_block_scale_routed_moe(
+-            topk_ids=(topk_ids, topk_weights),
+-            routing_bias=None,
+-            hidden_states=x_quant,
+-            hidden_states_scale=x_scale,
+-            gemm1_weights=w1,
+-            gemm1_weights_scale=self.w1_scale,
+-            gemm1_bias=self.w1_bias,
+-            gemm1_alpha=self.gemm1_alpha,
+-            gemm1_beta=self.gemm1_beta,
+-            gemm1_clamp_limit=self.gemm1_clamp_limit,
+-            gemm2_weights=w2,
+-            gemm2_weights_scale=self.w2_scale,
+-            gemm2_bias=self.w2_bias,
+-            output1_scale_scalar=None,
+-            output1_scale_gate_scalar=None,
+-            output2_scale_scalar=None,
+-            num_experts=global_num_experts,
+-            top_k=topk,
+-            n_group=None,
+-            topk_group=None,
+-            intermediate_size=self.intermediate_size_per_partition,
+-            local_expert_offset=local_expert_offset,
+-            local_num_experts=local_num_experts,
+-            routed_scaling_factor=None,
+-            # Modular kernel receives pre-routed tokens, so routing is already
+-            # done. Use Renormalize as a safe default the TRTLLM kernel supports.
+-            routing_method_type=RoutingMethodType.Renormalize,
+-            do_finalize=output is not None,
+-            enable_pdl=True,
+-            activation_type=self._flashinfer_activation_type(activation),
+-            output=output,
+-            tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
+-        )
++        with flashinfer_autotune_skip_for_host_weights(w1, w2):
++            flashinfer_output = trtllm_fp4_block_scale_routed_moe(
++                topk_ids=(topk_ids, topk_weights),
++                routing_bias=None,
++                hidden_states=x_quant,
++                hidden_states_scale=x_scale,
++                gemm1_weights=w1,
++                gemm1_weights_scale=self.w1_scale,
++                gemm1_bias=self.w1_bias,
++                gemm1_alpha=self.gemm1_alpha,
++                gemm1_beta=self.gemm1_beta,
++                gemm1_clamp_limit=self.gemm1_clamp_limit,
++                gemm2_weights=w2,
++                gemm2_weights_scale=self.w2_scale,
++                gemm2_bias=self.w2_bias,
++                output1_scale_scalar=None,
++                output1_scale_gate_scalar=None,
++                output2_scale_scalar=None,
++                num_experts=global_num_experts,
++                top_k=topk,
++                n_group=None,
++                topk_group=None,
++                intermediate_size=self.intermediate_size_per_partition,
++                local_expert_offset=local_expert_offset,
++                local_num_experts=local_num_experts,
++                routed_scaling_factor=None,
++                # Modular kernel receives pre-routed tokens, so routing is already
++                # done. Use Renormalize as a safe default the TRTLLM kernel supports.
++                routing_method_type=RoutingMethodType.Renormalize,
++                do_finalize=output is not None,
++                enable_pdl=True,
++                activation_type=self._flashinfer_activation_type(activation),
++                output=output,
++                tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
++            )
+         if output is not None:
+             return None
+         routed_output = convert_flashinfer_moe_output(
+diff --git a/vllm/model_executor/layers/fused_moe/experts/trtllm_nvfp4_moe.py b/vllm/model_executor/layers/fused_moe/experts/trtllm_nvfp4_moe.py
+index dc350d2578..88df70bf67 100644
+--- a/vllm/model_executor/layers/fused_moe/experts/trtllm_nvfp4_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/trtllm_nvfp4_moe.py
+@@ -20,7 +20,10 @@ from vllm.model_executor.layers.fused_moe.moe_output import (
+ from vllm.model_executor.layers.fused_moe.topk_weight_and_reduce import (
+     TopKWeightAndReduceNoOP,
+ )
+-from vllm.model_executor.layers.fused_moe.utils import fi_moe_largest_bucket
++from vllm.model_executor.layers.fused_moe.utils import (
++    fi_moe_largest_bucket,
++    flashinfer_autotune_skip_for_host_weights,
++)
+ from vllm.model_executor.layers.quantization.utils.flashinfer_utils import (
+     activation_to_flashinfer_int,
+     has_flashinfer_situ_activation,
+@@ -385,42 +388,47 @@ class TrtLlmNvFp4ExpertsModular(TrtLlmNvFp4ExpertsBase, mk.FusedMoEExpertsModula
+         defer = output is not None and self._uses_post_gemm2_hook(topk_ids.shape[0])
+ 
+         # Invoke kernel.
+-        flashinfer_output = flashinfer.fused_moe.trtllm_fp4_block_scale_routed_moe(
+-            topk_ids=(topk_ids, topk_weights),
+-            routing_bias=None,
+-            hidden_states=hidden_states,
+-            hidden_states_scale=block_scale.view(torch.float8_e4m3fn).reshape(
+-                *hidden_states.shape[:-1], -1
+-            ),
+-            gemm1_weights=w1,
+-            gemm1_weights_scale=self.quant_config.w1_scale.view(torch.float8_e4m3fn),
+-            gemm1_bias=None,
+-            gemm1_alpha=self.gemm1_alpha,
+-            gemm1_beta=self.gemm1_beta,
+-            gemm1_clamp_limit=self.gemm1_clamp_limit,
+-            gemm2_weights=w2,
+-            gemm2_weights_scale=self.quant_config.w2_scale.view(torch.float8_e4m3fn),
+-            gemm2_bias=None,
+-            output1_scale_scalar=self.g1_scale_c,
+-            output1_scale_gate_scalar=output1_scale_gate_scalar,
+-            output2_scale_scalar=self.quant_config.g2_alphas,
+-            num_experts=global_num_experts,
+-            top_k=self.topk,
+-            n_group=0,
+-            topk_group=0,
+-            intermediate_size=self.intermediate_size_per_partition,
+-            local_expert_offset=self.ep_rank * self.local_num_experts,
+-            local_num_experts=self.local_num_experts,
+-            routed_scaling_factor=None,
+-            routing_method_type=1,  # not used
+-            do_finalize=output is not None and not defer,
+-            activation_type=activation_to_flashinfer_int(activation),
+-            per_token_scale=per_token_scale,
+-            output=None if defer else output,
+-            tune_max_num_tokens=min(
+-                fi_moe_largest_bucket(self.moe_config), self._get_chunk_size()
+-            ),
+-        )
++        with flashinfer_autotune_skip_for_host_weights(w1, w2):
++            flashinfer_output = flashinfer.fused_moe.trtllm_fp4_block_scale_routed_moe(
++                topk_ids=(topk_ids, topk_weights),
++                routing_bias=None,
++                hidden_states=hidden_states,
++                hidden_states_scale=block_scale.view(torch.float8_e4m3fn).reshape(
++                    *hidden_states.shape[:-1], -1
++                ),
++                gemm1_weights=w1,
++                gemm1_weights_scale=self.quant_config.w1_scale.view(
++                    torch.float8_e4m3fn
++                ),
++                gemm1_bias=None,
++                gemm1_alpha=self.gemm1_alpha,
++                gemm1_beta=self.gemm1_beta,
++                gemm1_clamp_limit=self.gemm1_clamp_limit,
++                gemm2_weights=w2,
++                gemm2_weights_scale=self.quant_config.w2_scale.view(
++                    torch.float8_e4m3fn
++                ),
++                gemm2_bias=None,
++                output1_scale_scalar=self.g1_scale_c,
++                output1_scale_gate_scalar=output1_scale_gate_scalar,
++                output2_scale_scalar=self.quant_config.g2_alphas,
++                num_experts=global_num_experts,
++                top_k=self.topk,
++                n_group=0,
++                topk_group=0,
++                intermediate_size=self.intermediate_size_per_partition,
++                local_expert_offset=self.ep_rank * self.local_num_experts,
++                local_num_experts=self.local_num_experts,
++                routed_scaling_factor=None,
++                routing_method_type=1,  # not used
++                do_finalize=output is not None and not defer,
++                activation_type=activation_to_flashinfer_int(activation),
++                per_token_scale=per_token_scale,
++                output=None if defer else output,
++                tune_max_num_tokens=min(
++                    fi_moe_largest_bucket(self.moe_config), self._get_chunk_size()
++                ),
++            )
+         if defer:
+             self._run_post_gemm2_hook(
+                 convert_flashinfer_moe_output(
+@@ -603,40 +611,45 @@ class TrtLlmNvFp4ExpertsMonolithic(
+         # Invoke kernel.
+         # NOTE: Activation padding and output
+         # truncation are handled by the MoE runner's
+-        flashinfer_output = flashinfer.fused_moe.trtllm_fp4_block_scale_moe(
+-            routing_logits=router_logits,
+-            routing_bias=e_score_correction_bias,
+-            hidden_states=hidden_states,
+-            hidden_states_scale=block_scale.view(torch.float8_e4m3fn).reshape(
+-                *hidden_states.shape[:-1], -1
+-            ),
+-            gemm1_weights=w1,
+-            gemm1_weights_scale=self.quant_config.w1_scale.view(torch.float8_e4m3fn),
+-            gemm1_bias=None,
+-            gemm1_alpha=self.gemm1_alpha,
+-            gemm1_beta=self.gemm1_beta,
+-            gemm1_clamp_limit=self.gemm1_clamp_limit,
+-            gemm2_weights=w2,
+-            gemm2_weights_scale=self.quant_config.w2_scale.view(torch.float8_e4m3fn),
+-            gemm2_bias=None,
+-            output1_scale_scalar=self.g1_scale_c,
+-            output1_scale_gate_scalar=output1_scale_gate_scalar,
+-            output2_scale_scalar=self.quant_config.g2_alphas,
+-            num_experts=global_num_experts,
+-            top_k=self.topk,
+-            n_group=(num_expert_group or 0),
+-            topk_group=(topk_group or 0),
+-            intermediate_size=self.intermediate_size_per_partition,
+-            local_expert_offset=self.ep_rank * self.local_num_experts,
+-            local_num_experts=self.local_num_experts,
+-            routed_scaling_factor=routed_scaling_factor,
+-            routing_method_type=self.routing_method_type,
+-            do_finalize=not defer,
+-            activation_type=activation_to_flashinfer_int(activation),
+-            per_token_scale=per_token_scale,
+-            tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
+-            routing_replay_out=routing_replay_out,
+-        )
++        with flashinfer_autotune_skip_for_host_weights(w1, w2):
++            flashinfer_output = flashinfer.fused_moe.trtllm_fp4_block_scale_moe(
++                routing_logits=router_logits,
++                routing_bias=e_score_correction_bias,
++                hidden_states=hidden_states,
++                hidden_states_scale=block_scale.view(torch.float8_e4m3fn).reshape(
++                    *hidden_states.shape[:-1], -1
++                ),
++                gemm1_weights=w1,
++                gemm1_weights_scale=self.quant_config.w1_scale.view(
++                    torch.float8_e4m3fn
++                ),
++                gemm1_bias=None,
++                gemm1_alpha=self.gemm1_alpha,
++                gemm1_beta=self.gemm1_beta,
++                gemm1_clamp_limit=self.gemm1_clamp_limit,
++                gemm2_weights=w2,
++                gemm2_weights_scale=self.quant_config.w2_scale.view(
++                    torch.float8_e4m3fn
++                ),
++                gemm2_bias=None,
++                output1_scale_scalar=self.g1_scale_c,
++                output1_scale_gate_scalar=output1_scale_gate_scalar,
++                output2_scale_scalar=self.quant_config.g2_alphas,
++                num_experts=global_num_experts,
++                top_k=self.topk,
++                n_group=(num_expert_group or 0),
++                topk_group=(topk_group or 0),
++                intermediate_size=self.intermediate_size_per_partition,
++                local_expert_offset=self.ep_rank * self.local_num_experts,
++                local_num_experts=self.local_num_experts,
++                routed_scaling_factor=routed_scaling_factor,
++                routing_method_type=self.routing_method_type,
++                do_finalize=not defer,
++                activation_type=activation_to_flashinfer_int(activation),
++                per_token_scale=per_token_scale,
++                tune_max_num_tokens=fi_moe_largest_bucket(self.moe_config),
++                routing_replay_out=routing_replay_out,
++            )
+         routed_output = convert_flashinfer_moe_output(
+             flashinfer_output,
+             do_finalize=not defer,
+diff --git a/vllm/model_executor/layers/fused_moe/fused_moe.py b/vllm/model_executor/layers/fused_moe/fused_moe.py
+index 982da87959..8048ab0ef0 100644
+--- a/vllm/model_executor/layers/fused_moe/fused_moe.py
++++ b/vllm/model_executor/layers/fused_moe/fused_moe.py
+@@ -35,6 +35,9 @@ from vllm.model_executor.layers.fused_moe.utils import (
+     resolve_moe_use_td,
+     warn_if_moe_use_td_ineffective,
+ )
++from vllm.model_executor.layers.fused_moe.utils import (
++    weights_host_resident as _weights_host_resident,
++)
+ from vllm.platforms import current_platform
+ from vllm.triton_utils import tl, triton
+ from vllm.triton_utils.allocation import set_triton_allocator
+@@ -1894,12 +1897,6 @@ direct_register_custom_op(
+ )
+ 
+ 
+-def _weights_host_resident(*weights: torch.Tensor) -> bool:
+-    """True when any of the expert weights is read from host memory in place,
+-    as UVA weight offloading (`--offload-backend uva`) leaves them."""
+-    return any(getattr(w, "_vllm_is_uva_offloaded", False) for w in weights)
+-
+-
+ def _prepare_expert_assignment(
+     topk_ids: torch.Tensor,
+     config: dict[str, Any],
+diff --git a/vllm/model_executor/layers/fused_moe/utils.py b/vllm/model_executor/layers/fused_moe/utils.py
+index 16c1bed2e9..3835829ff7 100644
+--- a/vllm/model_executor/layers/fused_moe/utils.py
++++ b/vllm/model_executor/layers/fused_moe/utils.py
+@@ -1,6 +1,8 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++import contextlib
+ import functools
++from collections.abc import Iterator
+ from math import prod
+ from typing import TYPE_CHECKING
+ 
+@@ -42,6 +44,7 @@ from vllm.model_executor.layers.quantization.utils.w8a8_utils import (
+ )
+ from vllm.platforms import current_platform
+ from vllm.triton_utils import tl, triton
++from vllm.utils.flashinfer import autotune as flashinfer_autotune
+ from vllm.utils.flashinfer import (
+     nvfp4_block_scale_interleave as block_scale_interleave,
+ )
+@@ -751,6 +754,34 @@ def fi_moe_largest_bucket(moe_config: "FusedMoEConfig") -> int:
+     return max(moe_config.max_num_tokens * dp_size, 8192)
+ 
+ 
++def weights_host_resident(*weights: torch.Tensor) -> bool:
++    """True when any of the expert weights is read from host memory in place,
++    as UVA weight offloading (`--offload-backend uva`) leaves them."""
++    return any(getattr(w, "_vllm_is_uva_offloaded", False) for w in weights)
++
++
++# `trtllm_fp4_block_scale_moe` and `trtllm_fp4_block_scale_routed_moe` share it.
++TRTLLM_FP4_MOE_AUTOTUNE_OP = "flashinfer::trtllm_fp4_block_scale_moe"
++
++
++@contextlib.contextmanager
++def flashinfer_autotune_skip_for_host_weights(*weights: torch.Tensor) -> Iterator[None]:
++    """Run a TRTLLM FP4 MoE call on FlashInfer's default tactic when any of
++    `weights` is host-resident.
++
++    FlashInfer keeps one tuned tactic per op and shape, shared by every layer.
++    Host-resident layers neither take part in tuning it (the candidates would
++    be timed through host-memory reads) nor replay it afterwards.
++    """
++    if not weights_host_resident(*weights):
++        yield
++        return
++    # tune_mode=False only adds to the skip set: it neither starts profiling
++    # at serving time nor ends an enclosing autotune(True).
++    with flashinfer_autotune(False, skip_ops={TRTLLM_FP4_MOE_AUTOTUNE_OP}):
++        yield
++
++
+ @torch.compile(dynamic=True, backend=current_platform.simple_compile_backend)
+ def _swiglu_limit_torch(
+     output: torch.Tensor,

@@ -1,0 +1,48 @@
+# card.yaml — at-a-glance card sidecar for Recipe 69a. Rendered by scripts/render_card.py.
+title: "DeepSeek-V4.1-Flash-1214 · Recipe 69a (upstream vLLM + L3 NVMe KV + Dual-GPU Peer Sidecar)"
+subtitle: "From-scratch lossless upstream vLLM stack (nightly 124544149d) with native O_DIRECT L3 NVMe SSD KV persistence and dual-mode split-bucket MoE (1x GB300 UVA OR GB300 + RTX PRO 6000 peer sidecar). Experimental checkpoint — NOT promoted to :30006. Explicit north-star goal: soundly beat our old Pg67c recipe while staying clean and upstream-first."
+version: "69a · experimental · not promoted"
+run_id: 2026-12-18-69a-initial
+handles: "github.com/J-M-Recipes/recipes · al-engr.com/recipe-69-vllm-gb300.html · upstream PR vllm-project/vllm#75483"
+
+model:
+  type: MoE
+  type_detail: "384 routed experts + 1 shared + Engram; Dual-Mode: 291 hot / 93 cold (65.5 GiB GPU0) or stretch 269 hot / 115 cold (80.9 GiB GPU0, 36.19 GiB HBM KV)"
+  total_params: 552B
+  active_params: "8B prefill / 16B decode"
+  checkpoint_gb: 510.3
+  weights_short: "1214 lossless as shipped · MXFP4 experts / FP8 attn+Engram · fp8_ds_mla KV · opt-in GLP v3 & Blackfrost FP8"
+  engine_extra: "vllm/vllm-openai:r69-nightly-124544149d (vLLM 0.36.0rc1, Torch 2.14+cu132, FlashInfer 0.7.7, Triton 3.8) + PR #75483 + E2 v2 ColdBucket overlay + r69-peer-cold v2 (/dev/shm MXFP8 wire, 6.20 us skip-path, 280 GPU-0 CUDA graphs)"
+  memory: "u291: 20.80 GiB HBM KV + 65.5 GiB GPU0 · u269 stretch: 36.19 GiB HBM KV (2.17x stock) + 80.9 GiB GPU0 · 1x GB300 UVA: 20.51 GiB KV · L3 NVMe SSD O_DIRECT KV (225.3 ms 171K restore)"
+
+hero:
+  c1:      { value: 150.3, unit: tok/s, class: "distinct_bench T=0", label: "Decode · C1 (1x GB300 · 2-GPU u291: 139.6)", note: "Pg67c target: 389.4 (llm-inference-bench) / 498.9 (5-class T=1) — ~2.6x gap from 526 us peer poll; 69b+ target" }
+  c16:     { value: 1618.8, unit: tok/s, label: "Decode · C32 aggregate (2-GPU u291 Marlin)", note: "3.57x stock · 2.00x 1x UVA · C8 745.6 · C16 1,099.3 · u269 stretch (36.19 GiB KV): 1,403.0 · Pg67c: 2,405–3,966" }
+  prefill: { value: 33696, unit: tok/s, label: "Prompt reading · 170.6K cold CUTLASS", note: "1x GB300 cold 170.6K: 36.9K (215K: 40.1K) · 2-GPU u269 warm cross-restart L3 SSD restore: 225.3 ms (757K/s, 324 MB)" }
+
+guesser:
+  name: "Stock vLLM DSpark"
+  source: "in-checkpoint MTP (mtp.0–2), DeepSeek-V4.1-Flash-1214 rev 8108c1f4"
+  schedule: "k = 5 at 1–4 seqs · k = 3 at 5–32 seqs (upstream stock path)"
+  notes: "Suffix drafting and block verification are not yet enabled in 69a; acceptance_len telemetry and Pg67c parity are queued for 69b."
+
+secondary:
+  - label: "Goal: Soundly Beat Pg67c"
+    items:
+      "C1 decode": "69a 139.6–150.3 vs Pg67c 389.4 (llm-inference-bench) / 498.9 (5-class, 7.21 ms/step) — ~2.6x behind"
+      "C8 / C16 / C32": "69a 745.6 / 1,099.3 / 1,618.8 vs Pg67c 1,266.8 / 2,401 / 2,405–3,966 — 1.5–2.4x behind"
+      "69a wins today": "Native O_DIRECT L3 NVMe KV (225.3 ms 170.6K restore), clean upstream vLLM 0.36, PR #75483"
+      "Why slower today": "Python/CPU peer poll (~526 us/layer), no persistent GPU-0 kernel, no fused attn/suffix/scheduler"
+  - label: "2026-12-18 Milestones"
+    items:
+      "Upstream PR #75483": "Fixes #58031 — 11m 24s cold / 1.8s warm vs >100m timeout unpatched; beats SKIP_OPS (+1.6/+2.8/+3.4%)"
+      "Dual-GPU u291 / u269": "104,411 cross-GPU calls, 0 errors · u269 yields 36.19 GiB HBM KV (2.17x stock) at 883.8 W peak"
+      "Opt-in variants": "GLP v3 alpha=0 exact 10/10 parity (+80 MiB at alpha=1.0) · Blackfrost FP8 reuses u291 cache in 1.7s"
+
+fidelity:
+  - { status: pass, text: "Stock 1214 weights unmodified (lossless); W0 alpha=0 matches stock path on 10 of 10 greedy prompts (max logprob diff 0.00000, median 0.00000)" }
+  - { status: pass, text: "Dual-GPU r69-peer-cold v2 eager vs 280 pre-captured GPU-0 CUDA graphs: 8 of 8 test cases match (min cosine 0.99967, 0 errors across 104,411 cross-GPU calls)" }
+  - { status: pass, text: "Tool-call JSON schema check passes on all tested arms (u291 Marlin, u291 CUTLASS, u269 Marlin, u269 CUTLASS, GLP v3 alpha=0/1, Blackfrost FP8)" }
+  - { status: pass, text: "170.6K-token needle recall passes on cold prefill and across container restart + backend swap via 225.3 ms O_DIRECT L3 NVMe SSD KV restore" }
+  - { status: measured, text: "Blackfrost 1214-DERISKED-FP8 opt-in smoke: 10 of 10 exact on 16K needle, tool-call pass, 170.6K recalled exact 5-digit suffix (blackfrost-cold-171k-88421) without R69-NEEDLE- prefix" }
+  - { status: pending, text: "Not yet run on Recipe 69a: full T2/T3 quality battery (GSM8K-1319, BFCL held-out, MMLU-Pro-1000, teacher-forced bracket), llm-inference-bench yardstick, and 48 h soak; lane :30006 stays dark until promoted" }
