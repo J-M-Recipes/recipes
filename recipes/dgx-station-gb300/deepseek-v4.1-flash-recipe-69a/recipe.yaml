@@ -1,0 +1,234 @@
+schema: jm-recipe/v1
+id: dgx-station-gb300/deepseek-v4.1-flash-recipe-69a
+title: "DeepSeek-V4.1-Flash-1214 on DGX Station GB300 (Recipe 69a: upstream vLLM, split-bucket hot/cold MoE, RTX PRO 6000 peer sidecar, native L3 NVMe KV)"
+summary: >
+  Recipe 69a (experimental, published 2026-12-18 — NOT promoted to :30006 yet; our explicit goal is to soundly beat
+  our old Pg67c recipe on every metric while staying on clean upstream vLLM). Built from scratch on upstream
+  vllm/vllm-openai nightly 124544149d (vLLM 0.36.0rc1.dev217, PyTorch 2.14.0+cu132, FlashInfer 0.7.7, Triton 3.8.0)
+  for DeepSeek-V4.1-Flash-1214 (lossless unmodified weights, fp8_ds_mla KV, in-checkpoint DSpark k=5/3/3, full 1M
+  context) with native TieringOffloadingSpec L3 NVMe SSD O_DIRECT KV persistence (225.3 ms warm 170.6K cross-restart
+  restore = 757K tok/s effective, 324 MB on disk) and a single ColdBucket (begin/finish) split-bucket MoE overlay that
+  runs in two modes from the same container image: (1) 1x GB300 E2 v2 UVA offload (291 hot / 93 cold, cold block scales
+  in Grace UVA -> 20.51 GiB active HBM KV, 810.6 tok/s C32, 150.3 tok/s C1, 36.9K cold 171K prefill, 10/10 exact parity
+  with alpha=0), or (2) Dual-GPU GB300 + RTX PRO 6000 Max-Q peer sidecar (r69-peer-cold v2 over zero-copy /dev/shm
+  with MXFP8 wire, 6.20 us HBM skip fast-path, PTX sysmem barriers, ARM64 acquire/release atomics, and 280 pre-captured
+  GPU-0 CUDA graphs: u291 Marlin reaches 1,618.8 tok/s C32 / 1,099.3 C16 / 745.6 C8 / 139.6 C1 at 20.80 GiB HBM KV,
+  2.00x 1x UVA and 3.57x stock; stretch u269-115 reaches 36.19 GiB active HBM KV, 2.17x stock, at 1,403.0 tok/s C32
+  with 104,411 cumulative cross-GPU calls and 0 errors). Includes upstream vLLM PR #75483 (Fixes #58031: skips
+  FlashInfer FP4 MoE autotuning on UVA host-resident weights; 11m 24s cold / 1.8s warm vs >100m timeout unpatched, and
+  beats SKIP_OPS at every concurrency), plus opt-in msuiche GLP v3 steering and Blackfrost 1214-DERISKED-FP8 support
+  with strict per-variant L3 KV namespace isolation. Honest gap vs Pg67c: Pg67c still leads sharply on single-stream
+  decode (389.4 lil-bench / 498.9 5-class C1 vs 69a's 139.6-150.3 distinct_bench C1) and high-concurrency throughput
+  (2,405-3,966 C32 vs 69a's 1,618.8 C32) because 69a has not yet eliminated Python/CPU doorbell polling overhead
+  (526 us mean peer wait) or added Pg67c's fused attention, suffix drafting, and scheduler overlays. Closing and
+  soundly beating Pg67c is the active target of Recipe 69b+.
+status: experimental
+owners: [jmeadlock, milo]
+updated: "2026-12-18"
+tags: [deepseek-v4.1-flash, deepseek-v4.1-flash-1214, mxfp4, vllm, recipe-69, recipe-69a, expert-sidecar, rtx-pro-6000, gb300, uva-offload, l3-nvme-kv, tiering-offloading, dspark, speculative-decoding, 1m-context]
+
+model:
+  name: DeepSeek-V4.1-Flash-1214
+  params: "552B backbone (MoE, 384 routed + 1 shared expert, 6 active; 8B activated per token in prefill / 16B in decode) + 196B Engram"
+  repo: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  revision: 8108c1f477ea07125394e8be834696f6f9b13cfe
+  quantization: "as shipped (lossless, unmodified) — routed experts MXFP4 (FP4 + E8M0 block scales), attention and Engram FP8. Opt-in compatibility verified on Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 (aa419736) with mandatory separate L3 KV namespace."
+  draft:
+    repo: in-checkpoint (mtp.{0,1,2}.* tensors)
+    revision: 8108c1f477ea07125394e8be834696f6f9b13cfe
+    method: "DSpark, num_speculative_tokens=5, num_speculative_tokens_per_batch_size=[[1,4,5],[5,8,3],[9,32,3]]"
+
+hardware:
+  profile: hardware/dgx-station-gb300-rtx6000.yaml
+  nominal: { gpu_memory_gb: 288, sidecar_gpu_memory_gb: 96, host_memory_gb: 496 }
+  observed:
+    gpu: "NVIDIA GB300 (GPU 1, compute) + NVIDIA RTX PRO 6000 Blackwell Max-Q (GPU 0, optional cold-expert peer sidecar)"
+    driver: "595.112.07"
+    cuda: "13.2 (host driver; container PyTorch cu132)"
+    gpu_memory_visible_gib: 250.7
+    sidecar_gpu_memory_visible_gib: 95.6
+    host_memory_gib: 494.5
+    os: Ubuntu 24.04.5 LTS
+    kernel: 7.0.0-1027-nvidia-64k
+    snapshot: results/2026-12-18-69a-initial/system.json
+  required_settings:
+    - "CDI device selection (--device nvidia.com/gpu=1 for GB300, --device nvidia.com/gpu=0 for RTX PRO 6000) so DGX OS exposes GPU 0 inside containers."
+    - "Model checkpoint staged on local NVMe RAID0 (/models, FDP disabled); never serve directly from CIFS/NAS."
+    - "Coherent Device Memory Mode (CDMM) driver mode active; Grace host-offloaded tensors use pinned host memory + CUDA UVA views (~351-373 GB/s), never HOST_NUMA VMM (~91 GB/s) or cudaMallocManaged (~14 GB/s)."
+    - "Per-model / per-steering isolated L3 NVMe KV directories (/models/r69-kvcache/<ns>/) with distinct PYTHONHASHSEED to prevent cross-variant prefix contamination."
+    - "Separate persistent torch_extensions cache dirs for GPU 0 (SM120) and GPU 1 (SM103a) plus persisted FlashInfer autotune cache (~1.7-1.8 s warm reuse)."
+    - "In dual-GPU mode, GPU 0 must hold < 2,048 MiB before launching the peer sidecar; u291 allocates 65.5 GiB on GPU 0 and u269 allocates 80.9 GiB on GPU 0."
+
+runtime:
+  engine: vLLM
+  engine_version: 0.36.0rc1.dev217+g124544149
+  engine_commit: 124544149d
+  container:
+    image: vllm/vllm-openai:r69-nightly-124544149d
+    digest: sha256:4fbf3183cc7328f6992864f48360ef4367100f039b8ac32ecb4bd74c6275ba6a
+    base_image: "Stock upstream vllm/vllm-openai nightly pinned at commit 124544149d; same image used for both GPU 1 (vllm serve) and GPU 0 (r69_peer_cold_v2_server.py), with Recipe 69a overlays bind-mounted at runtime."
+  key_libraries:
+    vllm: "0.36.0rc1.dev217+g124544149"
+    torch: "2.14.0+cu132"
+    flashinfer: "0.7.7"
+    triton: "3.8.0"
+  patches:
+    - path: patches/vllm-pr75483-uva-skip-fp4-moe-autotune.patch
+      sha256: 7569c95844b55374564f8558badf78db602f7d72ae96a3a6211a18ed90a63e09
+      purpose: "Upstream vLLM PR #75483 (Fixes #58031): skips FlashInfer FP4 MoE autotune benchmarking on UVA host-resident weight layers while tuning HBM-resident layers normally; eliminates >100m autotune crawl (11m 24s cold / 1.8s warm) and outperforms VLLM_FLASHINFER_AUTOTUNE_SKIP_OPS at every concurrency."
+
+launch:
+  script: scripts/launch-69a.sh
+  command: "MODEL_DIR=/models/DeepSeek-V4.1-Flash-1214-8108c1f477ea07125394e8be834696f6f9b13cfe R69_MODE=dual-u291 PORT=30016 bash scripts/launch-69a.sh up"
+  health: "bash scripts/launch-69a.sh verify (checks http://127.0.0.1:30016/v1/models and both r69a containers; sidecar logs PEER_V2_READY before server starts; server logs E2 split-bucket counts, OffloadingConnector TieringOffloadingSpec, and active GPU KV GiB)."
+  warmup: "GPU 0 peer sidecar pre-warms M=2048 before capturing 280 per-(layer, bucket) CUDA graphs (~55 s). With persisted FlashInfer autotune cache, server autotune loads in 1.7-1.8 s. First 171K cold prefill writes the L3 NVMe SSD cache (324 MB); subsequent restarts restore 170.6K tokens in 225.3 ms."
+  notable_flags:
+    - "R69_MODE=dual-u291 (default): 291 hot / 93 cold per layer (3,720 cold slabs, 65.5 GiB on GPU 0, 0 GiB Grace cold RAM, 20.80 GiB active HBM KV, 1,618.8 tok/s C32 Marlin / 33.7K prefill CUTLASS)."
+    - "R69_MODE=dual-u269 (stretch KV): 269 hot / 115 cold per layer (4,600 cold slabs, 80.9 GiB on GPU 0, 36.19 GiB active HBM KV = 2.17x stock, 1,403.0 tok/s C32 Marlin, 225.3 ms 170.6K L3 NVMe restore)."
+    - "R69_MODE=single-u291 (1x GB300 only): 291 hot / 93 cold per layer with cold block scales in Grace UVA (R69_E2_COLD_SCALES_UVA=1, 0 MiB on GPU 0, 20.51 GiB active HBM KV, 810.6 tok/s C32, 150.3 tok/s C1)."
+    - "Always pass --language-model-only and leave --gpu-memory-utilization at stock default on text-only serving."
+    - "L3 NVMe SSD KV via native vLLM TieringOffloadingSpec (24 GiB CPU tier + 100 GiB fs O_DIRECT tier) in isolated per-mode /models/r69-kvcache/<ns>/ directories."
+    - "Opt-in variants: msuiche/weightless GLP v3 steering (scripts/apply_weightless_overlay.py + scripts/r69_glp_steer.py) and Blackfrost 1214-DERISKED-FP8 (scripts/run_gate4_blackfrost_smoke.sh) require their own isolated L3 KV namespace and PYTHONHASHSEED."
+
+metrics:
+  - name: dual_u291_marlin_decode_c32
+    value: 1618.8
+    unit: tok/s
+    workload: "32 concurrent distinct streams, 128 output tokens each, T=0, DSpark k=5/3/3 (e2_eval_suite.py distinct_bench)"
+    aggregation: single run (32 streams, 0 errors)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_dual_gpu_gate.sh (arm p1_u291_peer_marlin)"
+      raw: raw/phase3-dual-gpu/bench_p1_u291_peer_marlin_c32.json
+  - name: dual_u291_marlin_decode_c16
+    value: 1099.3
+    unit: tok/s
+    workload: "16 concurrent distinct streams, 128 output tokens each, T=0, DSpark k=5/3/3"
+    aggregation: single run (16 streams, 0 errors)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_dual_gpu_gate.sh (arm p1_u291_peer_marlin)"
+      raw: raw/phase3-dual-gpu/bench_p1_u291_peer_marlin_c16.json
+  - name: dual_u291_marlin_decode_c8
+    value: 745.6
+    unit: tok/s
+    workload: "8 concurrent distinct streams, 128 output tokens each, T=0, DSpark k=5/3/3"
+    aggregation: single run (8 streams, 0 errors)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_dual_gpu_gate.sh (arm p1_u291_peer_marlin)"
+      raw: raw/phase3-dual-gpu/bench_p1_u291_peer_marlin_c8.json
+  - name: dual_u291_marlin_decode_c1
+    value: 139.6
+    unit: tok/s
+    workload: "1 stream, 128 output tokens, T=0, DSpark k=5/3/3 (e2_eval_suite.py distinct_bench)"
+    aggregation: single run
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_dual_gpu_gate.sh (arm p1_u291_peer_marlin)"
+      raw: raw/phase3-dual-gpu/bench_p1_u291_peer_marlin_c1.json
+  - name: dual_u291_cutlass_decode_c32
+    value: 1536.7
+    unit: tok/s
+    workload: "32 concurrent distinct streams, 128 output tokens each, T=0, DSpark k=5/3/3 (CUTLASS MXFP4xMXFP8 on GPU 0)"
+    aggregation: single run (32 streams, 0 errors)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_dual_gpu_gate.sh (arm p2_u291_peer_cutlass)"
+      raw: raw/phase3-dual-gpu/bench_p2_u291_peer_cutlass_c32.json
+  - name: dual_u291_cutlass_cold_prefill_171k
+    value: 33696
+    unit: tok/s
+    workload: "170.6K-token cold prompt with embedded needle, T=0 (CUTLASS on GPU 0)"
+    aggregation: single run (needle_ok=true)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_dual_gpu_gate.sh (arm p2_u291_peer_cutlass)"
+      raw: raw/phase3-dual-gpu/prefill_p2_u291_peer_cutlass_cold.json
+  - name: dual_u269_marlin_decode_c32
+    value: 1403.0
+    unit: tok/s
+    workload: "32 concurrent distinct streams, 128 output tokens each, T=0, stretch 269/115 map (36.19 GiB active HBM KV)"
+    aggregation: single run (32 streams, 0 errors)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_u269_stretch.sh (arm p3_u269_peer_marlin)"
+      raw: raw/phase3-u269-stretch/bench_p3_u269_peer_marlin_c32.json
+  - name: dual_u269_warm_l3_nvme_restore_171k_ms
+    value: 225.3
+    unit: ms
+    workload: "Cross-restart warm L3 NVMe SSD O_DIRECT restore of 170.6K-token needle prompt across Marlin->CUTLASS backend swap (757K tok/s effective, 324 MB on disk)"
+    aggregation: single run (needle_ok=true)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phase3_u269_stretch.sh (arm p4_u269_peer_cutlass_warmL3)"
+      raw: raw/phase3-u269-stretch/prefill_p4_u269_peer_cutlass_warmL3_171k.json
+  - name: single_gb300_e2v2_decode_c32
+    value: 810.6
+    unit: tok/s
+    workload: "32 concurrent distinct streams, 128 output tokens each, T=0, 1x GB300 UVA only (W0 alpha=0 stock forward path, 20.51 GiB KV)"
+    aggregation: single run (32 streams, 0 errors)
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phaseW_glp_gate.sh (arm w0_alpha0_stock_path)"
+      raw: raw/phaseW-glp/bench_w0_alpha0_stock_path_c32.json
+  - name: single_gb300_e2v2_decode_c1
+    value: 150.3
+    unit: tok/s
+    workload: "1 stream, 128 output tokens, T=0, 1x GB300 UVA only (W0 alpha=0 stock forward path)"
+    aggregation: single run
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_phaseW_glp_gate.sh (arm w0_alpha0_stock_path)"
+      raw: raw/phaseW-glp/bench_w0_alpha0_stock_path_c1.json
+  - name: pr75483_matched_control_c32
+    value: 372.9
+    unit: tok/s
+    workload: "32 concurrent streams, DSpark OFF, matched stock UVA control (61.17 GiB offloaded, 24.77 GiB KV); median of 3 runs vs 360.7 SKIP_OPS (+3.4%)"
+    aggregation: median of 3 runs
+    provenance:
+      run_id: 2026-12-18-69a-initial
+      method: "scripts/run_pr58031_abd_gate.sh (arm D PR #75483)"
+      raw: raw/pr58031-abd/bench_armD_pr58031_r2_c32.json
+
+verification:
+  gates:
+    schema:
+      how: "python3 scripts/check_recipe.py recipes/dgx-station-gb300/deepseek-v4.1-flash-recipe-69a/recipe.yaml && pytest -q tests"
+      last_pass_utc: "2026-12-18T12:20:00Z"
+      run_id: 2026-12-18-69a-initial
+    digest:
+      how: "docker image inspect confirms sha256:4fbf3183cc7328f6992864f48360ef4367100f039b8ac32ecb4bd74c6275ba6a and patch sha256 verified"
+      last_pass_utc: "2026-12-18T12:16:00Z"
+      run_id: 2026-12-18-69a-initial
+    health:
+      how: "Boot clean on GB300 + RTX PRO 6000 (dual-u291, dual-u269, single-u291, GLP v3, Blackfrost), /v1/models 200 OK, 104,411 cumulative cross-GPU calls with 0 errors and 0 watchdog trips, clean shutdown to 0 MiB"
+      last_pass_utc: "2026-12-18T09:05:00Z"
+      run_id: 2026-12-18-69a-initial
+    quality:
+      how: "10-prompt greedy parity (W0 alpha=0 10/10 exact 0.00000 max LP diff), 8/8 two-GPU eager==CUDA-graph parity (min cos 0.99967), tool-call JSON validation PASS on all arms, 170.6K cold + 225.3 ms warm L3 NVMe needle recall PASS. Full T2/T3 (GSM8K, BFCL, MMLU-Pro, 48h soak) not yet run."
+      notes: "Experimental gate only — full T2/T3 quality suite and 48h soak are pending before any production promotion to :30006."
+    performance:
+      how: "distinct_bench C1/C8/C16/C32 + 170.6K cold/warm L3 prefill + 3-run matched PR #75483 A/B/D control on GB300 + RTX PRO 6000. Does NOT yet beat Pg67c on C1/C8/C16/C32; active target for Recipe 69b+."
+      notes: "Measured on distinct_bench (not yet on llm-inference-bench or 5-class T=1); beating Pg67c soundly on matched instruments is the explicit next milestone."
+
+limits:
+  - "DOES NOT YET BEAT PG67c ON DECODE SPEED: Pg67c delivers 389.4 tok/s C1 on llm-inference-bench (498.9 5-class T=1, 7.21 ms/step) and 2,405-3,966 tok/s C32 vs Recipe 69a's 139.6-150.3 C1 and 1,618.8 C32 on distinct_bench. Recipe 69a is NOT promoted to :30006; soundly beating Pg67c is the explicit goal of Recipe 69b+."
+  - "r69-peer-cold v2 uses a Python/CPU polling loop on GPU 0 (mean wait ~526 us per active cold layer), which serializes single-stream C1 decode when cold experts hit; moving to persistent GPU-side polling + kernel/scheduler optimizations is required to beat Pg67c."
+  - "No full T2/T3 quality battery (GSM8K-1319, BFCL held-out, MMLU-Pro-1000, teacher-forced bracket) and no 48 h production soak have been run on Recipe 69a yet."
+  - "Not yet benchmarked on Local Inference Lab's llm-inference-bench or the 5-class T=1 harness used on Pg67c; current speed numbers are from e2_eval_suite.py distinct_bench (T=0, 128 output tokens)."
+  - "Prefill cadence / prefill yield scheduler overlays (Pg63/Pg64) and capture rung 384 (Pg67c) are not yet ported to Recipe 69a."
+  - "In dual-GPU mode, peak chassis power hits 1,049.5 W on u291 Marlin (883.8 W on u269 Marlin); GPU 0 also drives the display/JetKVM so no GUI GPU apps may run concurrently."
+  - "Blackfrost 1214-DERISKED-FP8 recalled the exact 5-digit suffix (blackfrost-cold-171k-88421) from 170.6K tokens but omitted the R69-NEEDLE- prefix (strict substring needle_ok=false)."
+
+rollback:
+  script: scripts/rollback-69a.sh
+  summary: "Stop r69a-gb300 and r69a-peer-gpu0 with docker stop -t 25, remove containers, scrub /dev/shm/r69_* and /dev/shm/vllm_offload_*.mmap*, leaving GPU 0/1 idle. Production lane :30006 remains untouched (dark until explicit promotion or Pg67c restore)."
+
+links:
+  blog: https://al-engr.com/recipe-69-vllm-gb300.html
+  upstream_pr_75483: https://github.com/vllm-project/vllm/pull/75483
+  upstream_comment_57912: https://github.com/vllm-project/vllm/pull/57912#issuecomment-7820696874
+  upstream_comment_74552: https://github.com/vllm-project/vllm/issues/74552#issuecomment-7829235705
+  upstream_comment_60932: https://github.com/vllm-project/vllm/issues/60932#issuecomment-7829236079
+  pg67c_baseline_recipe: https://github.com/J-M-Recipes/recipes/tree/main/recipes/dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark-sidecar

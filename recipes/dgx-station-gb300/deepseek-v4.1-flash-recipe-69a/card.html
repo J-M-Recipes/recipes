@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#0b0f14;}
+  .card{width:1200px;box-sizing:border-box;padding:36px 44px;background:linear-gradient(160deg,#0b0f14 0%,#0f1620 100%);color:#e6edf3;font-family:Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;border:1px solid #1e2a38;border-radius:14px;}
+  .mono{font-family:"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;}
+  h1{margin:0;font-size:38px;font-weight:800;letter-spacing:-0.5px;}
+  .sub{margin-top:6px;font-size:15px;color:#9fb0c3;}
+  .brand{text-align:right;font-size:13px;color:#9fb0c3;line-height:1.5;white-space:nowrap}
+  .brand b{color:#6ee7b7;font-size:16px;letter-spacing:1px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .pill{border:1px solid #2a3a4d;background:#111a25;border-radius:999px;padding:6px 12px;font-size:13px;color:#cfd9e4}
+  .pill b{color:#fff;font-weight:600}
+  .pill.type{border-color:#6ee7b7;color:#6ee7b7}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .box{background:#111a25;border:1px solid #1e2a38;border-radius:10px;padding:16px 18px}
+  .lbl{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#7f93a8;margin-bottom:6px}
+  .hero{font-size:56px;font-weight:800;line-height:1;color:#fff}
+  .hero small{font-size:18px;font-weight:500;color:#9fb0c3;margin-left:6px}
+  .note{font-size:12px;color:#9fb0c3;margin-top:8px;line-height:1.4}
+  .row2{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:14px}
+  .kv{font-size:14px;line-height:1.75}
+  .kv b{color:#fff;font-weight:600}
+  .acc span{display:inline-block;margin-right:12px}
+  .fid{margin-top:14px;background:#0e1a17;border:1px solid #1f4d3d;border-radius:10px;padding:16px 18px}
+  .fid .lbl{color:#6ee7b7}
+  .fid ul{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:14px;line-height:1.5}
+  .ok::before{content:"✓ ";color:#6ee7b7;font-weight:700}
+  .pend::before{content:"◌ ";color:#f59e0b;font-weight:700}
+  .pend{color:#d9c58a}
+  .meas::before{content:"≈ ";color:#93c5fd;font-weight:700}
+  .fail::before{content:"✗ ";color:#f87171;font-weight:700}
+  .fail{color:#fca5a5}
+  .pend-inline{color:#f59e0b;font-size:0.6em;font-weight:600;letter-spacing:1px}
+  .foot{display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#7f93a8}
+  .foot .mono{color:#9fb0c3}
+  .fid li.pair { list-style: none; margin: 6px 0 2px -18px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: rgba(255,255,255,.04); }
+  .fid li.pair .big { font-size: 20px; font-weight: 700; color: #e8f0ff; letter-spacing: -.2px; }
+  .fid li.pair .sep { color: rgba(255,255,255,.35); margin: 0 6px; }
+  .fid li.pair .dim { font-size: 11.5px; color: rgba(255,255,255,.62); }
+</style></head><body>
+<div class="card">
+  <div class="top">
+    <div>
+      <h1>DeepSeek-V4.1-Flash-1214 · Recipe 69a (upstream vLLM + L3 NVMe KV + Dual-GPU Peer Sidecar)</h1>
+      <div class="sub">From-scratch lossless upstream vLLM stack (nightly 124544149d) with native O_DIRECT L3 NVMe SSD KV persistence and dual-mode split-bucket MoE (1x GB300 UVA OR GB300 + RTX PRO 6000 peer sidecar). Experimental checkpoint — NOT promoted to :30006. Explicit north-star goal: soundly beat our old Pg67c recipe while staying clean and upstream-first.</div>
+    </div>
+    <div class="brand"><b>J-M-RECIPES</b><br>69a · experimental · not promoted · 2026-12-18<br>status: experimental</div>
+  </div>
+  <div class="pills">
+<span class="pill type"><b>MoE</b> · 384 routed experts + 1 shared + Engram; Dual-Mode: 291 hot / 93 cold (65.5 GiB GPU0) or stretch 269 hot / 115 cold (80.9 GiB GPU0, 36.19 GiB HBM KV)</span>
+<span class="pill"><b>552B</b> total · <b>8B prefill / 16B decode</b> active</span>
+<span class="pill">checkpoint <b>510.3 GB</b> · rev <span class="mono">8108c1f4</span></span>
+<span class="pill">weights <b>1214 lossless as shipped · MXFP4 experts / FP8 attn+Engram · fp8_ds_mla KV · opt-in GLP v3 &amp; Blackfrost FP8</b></span>
+<span class="pill">engine <b>vLLM <span class="mono">124544149d</span> · vllm/vllm-openai:r69-nightly-124544149d (vLLM 0.36.0rc1, Torch 2.14+cu132, FlashInfer 0.7.7, Triton 3.8) + PR #75483 + E2 v2 ColdBucket overlay + r69-peer-cold v2 (/dev/shm MXFP8 wire, 6.20 us skip-path, 280 GPU-0 CUDA graphs)</b></span>
+<span class="pill">memory <b>u291: 20.80 GiB HBM KV + 65.5 GiB GPU0 · u269 stretch: 36.19 GiB HBM KV (2.17x stock) + 80.9 GiB GPU0 · 1x GB300 UVA: 20.51 GiB KV · L3 NVMe SSD O_DIRECT KV (225.3 ms 171K restore)</b></span>
+  </div>
+  <div class="grid">
+<div class="box"><div class="lbl">Decode · C1 (1x GB300 · 2-GPU u291: 139.6) (distinct_bench T=0)</div><div class="hero">150.3<small>tok/s</small></div><div class="note">Pg67c target: 389.4 (llm-inference-bench) / 498.9 (5-class T=1) — ~2.6x gap from 526 us peer poll; 69b+ target</div></div>
+<div class="box"><div class="lbl">Decode · C32 aggregate (2-GPU u291 Marlin)</div><div class="hero">1618.8<small>tok/s</small></div><div class="note">3.57x stock · 2.00x 1x UVA · C8 745.6 · C16 1,099.3 · u269 stretch (36.19 GiB KV): 1,403.0 · Pg67c: 2,405–3,966</div></div>
+<div class="box"><div class="lbl">Prompt reading · 170.6K cold CUTLASS</div><div class="hero">33696<small>tok/s</small></div><div class="note">1x GB300 cold 170.6K: 36.9K (215K: 40.1K) · 2-GPU u269 warm cross-restart L3 SSD restore: 225.3 ms (757K/s, 324 MB)</div></div>
+  </div>
+  <div class="row2">
+<div class="box"><div class="lbl">Guesser</div><div class="kv"><b>Stock vLLM DSpark</b> · in-checkpoint MTP (mtp.0–2), DeepSeek-V4.1-Flash-1214 rev 8108c1f4<br>k = 5 at 1–4 seqs · k = 3 at 5–32 seqs (upstream stock path)<br><span class="acc">accept: <span class="pend-inline">PENDING</span></span></div></div>
+<div class="box"><div class="lbl">Goal: Soundly Beat Pg67c</div><div class="kv">C1 decode: <b>69a 139.6–150.3 vs Pg67c 389.4 (llm-inference-bench) / 498.9 (5-class, 7.21 ms/step) — ~2.6x behind</b><br>C8 / C16 / C32: <b>69a 745.6 / 1,099.3 / 1,618.8 vs Pg67c 1,266.8 / 2,401 / 2,405–3,966 — 1.5–2.4x behind</b><br>69a wins today: <b>Native O_DIRECT L3 NVMe KV (225.3 ms 170.6K restore), clean upstream vLLM 0.36, PR #75483</b><br>Why slower today: <b>Python/CPU peer poll (~526 us/layer), no persistent GPU-0 kernel, no fused attn/suffix/scheduler</b></div></div>
+<div class="box"><div class="lbl">2026-12-18 Milestones</div><div class="kv">Upstream PR #75483: <b>Fixes #58031 — 11m 24s cold / 1.8s warm vs &gt;100m timeout unpatched; beats SKIP_OPS (+1.6/+2.8/+3.4%)</b><br>Dual-GPU u291 / u269: <b>104,411 cross-GPU calls, 0 errors · u269 yields 36.19 GiB HBM KV (2.17x stock) at 883.8 W peak</b><br>Opt-in variants: <b>GLP v3 alpha=0 exact 10/10 parity (+80 MiB at alpha=1.0) · Blackfrost FP8 reuses u291 cache in 1.7s</b></div></div>
+  </div>
+  <div class="fid"><div class="lbl">Output fidelity — does the recipe change what the model says?</div>
+    <ul>
+<li class="ok">Stock 1214 weights unmodified (lossless); W0 alpha=0 matches stock path on 10 of 10 greedy prompts (max logprob diff 0.00000, median 0.00000)</li>
+<li class="ok">Dual-GPU r69-peer-cold v2 eager vs 280 pre-captured GPU-0 CUDA graphs: 8 of 8 test cases match (min cosine 0.99967, 0 errors across 104,411 cross-GPU calls)</li>
+<li class="ok">Tool-call JSON schema check passes on all tested arms (u291 Marlin, u291 CUTLASS, u269 Marlin, u269 CUTLASS, GLP v3 alpha=0/1, Blackfrost FP8)</li>
+<li class="ok">170.6K-token needle recall passes on cold prefill and across container restart + backend swap via 225.3 ms O_DIRECT L3 NVMe SSD KV restore</li>
+<li class="meas">Blackfrost 1214-DERISKED-FP8 opt-in smoke: 10 of 10 exact on 16K needle, tool-call pass, 170.6K recalled exact 5-digit suffix (blackfrost-cold-171k-88421) without R69-NEEDLE- prefix</li>
+<li class="pend">Not yet run on Recipe 69a: full T2/T3 quality battery (GSM8K-1319, BFCL held-out, MMLU-Pro-1000, teacher-forced bracket), llm-inference-bench yardstick, and 48 h soak; lane :30006 stays dark until promoted</li>
+    </ul>
+  </div>
+  <div class="fid"><div class="lbl">Agent claim card — fixed protocol, held-out sibling, cost per solved task</div>
+    <ul>
+<li class="pend">harness card pending — protocol hash, held-out sibling suite, cost per solved task</li>
+    </ul>
+  </div>
+  <div class="foot">
+    <span>recipe <span class="mono">recipes/dgx-station-gb300/deepseek-v4.1-flash-recipe-69a</span> · run <span class="mono">2026-12-18-69a-initial</span></span>
+    <span>github.com/J-M-Recipes/recipes · al-engr.com/recipe-69-vllm-gb300.html · upstream PR vllm-project/vllm#75483</span>
+  </div>
+</div>
+</body></html>
