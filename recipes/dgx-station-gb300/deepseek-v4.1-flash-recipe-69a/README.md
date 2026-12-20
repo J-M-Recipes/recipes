@@ -12,6 +12,8 @@ in-chassis **RTX PRO 6000 Blackwell Max-Q** (`95.6 GiB` GDDR7) cold-expert peer 
 
 ## Status
 
+**Research update (December 20):** [Inside a 69b decoding round](../../../research/recipe-69b-gb300/README.md) covers the Grace experiment, draft regressions and timing data. It does not change the 69a launch or its results.
+
 ![Recipe 69a card: DeepSeek-V4.1-Flash-1214 on DGX Station GB300](card.png)
 
 - **Version:** `69a` (`experimental`, published `2026-12-18`, **NOT serving `:30006`**).
