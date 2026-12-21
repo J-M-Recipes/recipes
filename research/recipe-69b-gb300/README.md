@@ -2,6 +2,8 @@
 
 20 December 2026 · J&M Labs · **Research, not a serving release.** [Published 69a](../../recipes/dgx-station-gb300/deepseek-v4.1-flash-recipe-69a/README.md) · [Illustrated article](https://al-engr.com/recipe-69-vllm-gb300.html)
 
+**21 December follow-up:** [Why greedy tokens changed with decode width, and a candidate fix to test](decode-width/README.md). This is a numerical regression test, not a new quality or serving verdict.
+
 **Keep testing the checked lookup. Do not select the current speculative configuration.** Two traces put the original routed experts at about half the round. Our most promising change so far is much smaller: translate the six rows of expert IDs in one pass, without changing the expert arithmetic or removing either assertion. The goal remains to beat Pg67c on useful single-user work, concurrent service and prefill without giving up quality. The traces below are not that comparison.
 
 ## A round is not a token
